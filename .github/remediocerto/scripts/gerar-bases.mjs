@@ -13,6 +13,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import net from 'node:net';
 import path from 'node:path';
 
 import { dataDoArquivoCmed, lerListaCmed } from '../src/core/cmed.ts';
@@ -35,15 +36,26 @@ const LISTAS = [
   { tipo: 'absorvente', padrao: 'lista-de-absorventes?-higienicos-ean' },
 ];
 
+// O Node só espera 250 ms pela conexão; do GitHub (EUA) até o gov.br passa disso e o fetch falha com
+// ETIMEDOUT em internalConnectMultiple (o mesmo problema que parou os preços do AbasteCerto em 11/2026).
+net.setDefaultAutoSelectFamilyAttemptTimeout(10_000);
+
+/** fetch com até 4 tentativas (espera 15 s, 45 s e 90 s entre elas); cada falha vai para o log com a causa. */
 async function baixar(url) {
-  for (let tentativa = 1; ; tentativa++) {
+  const esperas = [15, 45, 90];
+  for (let i = 0; ; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'remediocerto-bases (github.com/douglasfmiyamoto)' } });
+      const r = await fetch(url, {
+        headers: { 'User-Agent': 'remediocerto-bases (github.com/douglasfmiyamoto)' },
+        signal: AbortSignal.timeout(120_000),
+      });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return new Uint8Array(await r.arrayBuffer());
     } catch (e) {
-      if (tentativa >= 3) throw new Error(`${url}: ${e.message}`);
-      await new Promise((ok) => setTimeout(ok, 5000 * tentativa));
+      const causa = e.cause?.code ?? e.message;
+      console.warn(`Tentativa ${i + 1} falhou (${causa}): ${url}`);
+      if (i >= esperas.length) throw new Error(`${url}: ${causa}`);
+      await new Promise((ok) => setTimeout(ok, esperas[i] * 1000));
     }
   }
 }
