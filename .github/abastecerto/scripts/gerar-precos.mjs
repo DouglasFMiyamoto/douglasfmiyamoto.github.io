@@ -18,9 +18,11 @@ import { read, utils } from 'xlsx';
 
 import { juntarSemanaAnterior, lerLpc } from '../src/core/lpc.ts';
 
-// Desde 24/11/2026 a página "últimas semanas pesquisadas" da ANP responde 404; os arquivos continuam
-// no caminho previsível abaixo (pasta do ano da data de início). Por isso as URLs são montadas pela semana.
-const BASE = 'https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/arquivos-lpc';
+// Desde 24/11/2026 a página "últimas semanas pesquisadas" da ANP responde 404; os arquivos ficam num
+// caminho previsível (pasta do ano da data de início). Por isso as URLs são montadas pela semana.
+// Em 08/12/2026 a ANP trocou a pasta (arquivos-precos -> precos); a antiga fica de reserva, caso ela volte atrás.
+const RAIZ = 'https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia';
+const PASTAS = [`${RAIZ}/precos/arquivos-lpc`, `${RAIZ}/arquivos-precos/arquivos-lpc`];
 const SEMANAS_MAXIMAS = 5;
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; AbasteCerto/1.0; +https://douglasfmiyamoto.github.io/abastecerto/)' };
 const saida = path.resolve(process.argv[2] ?? 'saida-precos');
@@ -66,11 +68,11 @@ function iso(d) {
 }
 
 /** Endereço do arquivo da semana (domingo a sábado) que começa em `inicio` (Date em UTC). */
-function urlDaSemana(inicio) {
+function urlDaSemana(inicio, base) {
   const fim = new Date(inicio.getTime() + 6 * 86_400_000);
   const nome = (d) => `${d.getUTCFullYear()}_${dois(d.getUTCMonth() + 1)}_${dois(d.getUTCDate())}`;
   return {
-    url: `${BASE}/${inicio.getUTCFullYear()}/revendas_lpc_${nome(inicio)}-${nome(fim)}.xlsx`,
+    url: `${base}/${inicio.getUTCFullYear()}/revendas_lpc_${nome(inicio)}-${nome(fim)}.xlsx`,
     semana: { inicio: iso(inicio), fim: iso(fim) },
   };
 }
@@ -81,12 +83,14 @@ async function acharSemanas() {
   let inicio = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate()));
   inicio = new Date(inicio.getTime() - inicio.getUTCDay() * 86_400_000); // domingo desta semana
   for (let i = 0; i < SEMANAS_MAXIMAS; i++, inicio = new Date(inicio.getTime() - 7 * 86_400_000)) {
-    const candidata = urlDaSemana(inicio);
-    // A ANP responde 403 a HEAD; um GET de 1 byte (206) basta para saber se o arquivo existe.
-    const resposta = await buscar(candidata.url, { Range: 'bytes=0-0' });
-    if (resposta.status === 404) continue;
-    if (!resposta.ok) throw new Error(`Sondagem falhou (${resposta.status}): ${candidata.url}`);
-    return { atual: candidata, anterior: urlDaSemana(new Date(inicio.getTime() - 7 * 86_400_000)) };
+    for (const base of PASTAS) {
+      const candidata = urlDaSemana(inicio, base);
+      // A ANP responde 403 a HEAD; um GET de 1 byte (206) basta para saber se o arquivo existe.
+      const resposta = await buscar(candidata.url, { Range: 'bytes=0-0' });
+      if (resposta.status === 404) continue;
+      if (!resposta.ok) throw new Error(`Sondagem falhou (${resposta.status}): ${candidata.url}`);
+      return { atual: candidata, anterior: urlDaSemana(new Date(inicio.getTime() - 7 * 86_400_000), base) };
+    }
   }
   throw new Error(`Nenhum arquivo revendas_lpc_*.xlsx nas últimas ${SEMANAS_MAXIMAS} semanas: a ANP mudou o endereço?`);
 }
