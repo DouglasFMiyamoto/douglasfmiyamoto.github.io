@@ -1,0 +1,6 @@
+{
+  "name": "aposentaja-tabelas",
+  "private": true,
+  "description": "Gerador das tabelas oficiais do app AposentaJá (apps-portfolio/apps/aposentaja). O validador (scripts/validar.ts) é cópia de src/core/tabelas-validar.ts do app: não editar aqui, copiar de lá.",
+  "type": "module"
+}

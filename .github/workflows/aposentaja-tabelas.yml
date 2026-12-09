@@ -1,0 +1,82 @@
+# Tabelas oficiais do app AposentaJá (salário mínimo, teto, INPC/IGP-DI e tábua do IBGE).
+# O Banco Central (SGS) é consultado todo dia; teto, tábua e mínimo por decreto vêm de
+# .github/aposentaja/dados/manual.json. O JSON só é regravado se o conteúdo mudou e passa pelo mesmo
+# validador do app antes de publicar: se for inválido, esta Action fica vermelha e o arquivo bom
+# anterior continua no ar. Quando falta o teto, o mínimo do ano ou a tábua, abre uma issue.
+# Repositório público: sem custo.
+name: AposentaJá - tabelas oficiais
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aposentaja-tabelas
+  cancel-in-progress: false
+
+jobs:
+  tabelas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Gerar e validar as tabelas
+        working-directory: .github/aposentaja
+        run: node --no-warnings scripts/gerar-tabelas.mjs ../../aposentaja/dados/v1
+      - name: Publicar se mudou
+        run: |
+          git add aposentaja/dados
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -m "AposentaJá: tabelas oficiais ($(node -p "require('./aposentaja/dados/v1/tabelas.json').publicadoEm"))"
+            git pull --rebase
+            git push
+          fi
+      - name: Abrir issues das tarefas manuais
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          arquivo=.github/aposentaja/pendencias.json
+          [ -f "$arquivo" ] || exit 0
+          gh issue list --state all --limit 200 --json title > issues.json
+          jq -r '.[].titulo' "$arquivo" | while IFS= read -r titulo; do
+            existe=$(jq --arg t "$titulo" '[.[] | select(.title == $t)] | length' issues.json)
+            if [ "$existe" = "0" ]; then
+              texto=$(jq -r --arg t "$titulo" '.[] | select(.titulo == $t) | .texto' "$arquivo")
+              gh issue create --title "$titulo" --body "$texto"
+            fi
+          done
+      - name: Falhar se passou do prazo de uma tarefa manual
+        id: vencida
+        if: ${{ !cancelled() }}
+        run: |
+          arquivo=.github/aposentaja/pendencias.json
+          [ -f "$arquivo" ] || exit 0
+          if jq -e 'any(.[]; .vermelho)' "$arquivo" > /dev/null; then
+            echo "::error::Há tarefa manual vencida (teto, mínimo ou tábua): veja as issues."
+            exit 1
+          fi
+      - name: Avisar se a geração das tabelas falhou
+        # A tarefa manual vencida já tem a sua issue (passo acima): aqui só as outras falhas.
+        if: ${{ failure() && steps.vencida.conclusion != 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="AposentaJá: geração das tabelas falhou"
+          gh issue list --state open --json title > abertas.json
+          existe=$(jq --arg t "$titulo" '[.[] | select(.title == $t)] | length' abertas.json)
+          if [ "$existe" = "0" ]; then
+            gh issue create --title "$titulo" --body "A Action aposentaja-tabelas falhou: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . Causas comuns: Banco Central (SGS) fora do ar, valor antigo revisado pelo SGS (o validador recusa histórico alterado) ou tarefa manual vencida. Procedimento em apps-portfolio/apps/aposentaja/docs/tabelas-incidente.md."
+          fi

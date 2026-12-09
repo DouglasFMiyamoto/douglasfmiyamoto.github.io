@@ -1,0 +1,250 @@
+{
+ "comentario": "Dados que não têm API: teto (Portaria Interministerial MPS/MF, DOU), tábua do IBGE e entradas manuais do salário mínimo (decreto). Atualizar em janeiro (mínimo e teto) e em dezembro (tábua). O restante vem do Banco Central (SGS) pelo script.",
+ "salarioMinimo": {
+  "fonte": "Banco Central do Brasil, SGS 1619; entradas manuais (decreto) prevalecem sobre o SGS na mesma competência",
+  "entradasManuais": []
+ },
+ "teto": {
+  "fonte": "Portarias interministeriais publicadas no Diário Oficial da União",
+  "conferidoEm": "2026-12-08",
+  "vigencias": [
+   {
+    "desde": "1994-03",
+    "valor": 582.86,
+    "norma": "Portaria 929/1994"
+   },
+   {
+    "desde": "1995-05",
+    "valor": 832.66,
+    "norma": "Portaria 2.005/1995"
+   },
+   {
+    "desde": "1996-05",
+    "valor": 957.56,
+    "norma": "Portaria 3.251/1996"
+   },
+   {
+    "desde": "1997-06",
+    "valor": 1031.87,
+    "norma": "Ordem de Serviço 573/1997"
+   },
+   {
+    "desde": "1998-06",
+    "valor": 1081.5,
+    "norma": "Portaria 4.478/1998"
+   },
+   {
+    "desde": "1998-12",
+    "valor": 1200,
+    "norma": "EC 20/1998"
+   },
+   {
+    "desde": "1999-06",
+    "valor": 1255.32,
+    "norma": "Portaria 5.188/1999"
+   },
+   {
+    "desde": "2000-06",
+    "valor": 1328.25,
+    "norma": "Portaria 6.211/2000"
+   },
+   {
+    "desde": "2001-06",
+    "valor": 1430,
+    "norma": "Portaria 1.987/2001"
+   },
+   {
+    "desde": "2002-06",
+    "valor": 1561.56,
+    "norma": "Portaria 525/2002"
+   },
+   {
+    "desde": "2003-06",
+    "valor": 1869.34,
+    "norma": "Portaria 727/2003"
+   },
+   {
+    "desde": "2004-01",
+    "valor": 2400,
+    "norma": "EC 41/2003"
+   },
+   {
+    "desde": "2004-05",
+    "valor": 2508.72,
+    "norma": "Portaria 479/2004"
+   },
+   {
+    "desde": "2005-05",
+    "valor": 2668.15,
+    "norma": "Portaria 822/2005"
+   },
+   {
+    "desde": "2006-04",
+    "valor": 2801.56,
+    "norma": "Portaria 119/2006"
+   },
+   {
+    "desde": "2007-04",
+    "valor": 2894.28,
+    "norma": "Portaria 142/2007"
+   },
+   {
+    "desde": "2008-03",
+    "valor": 3038.99,
+    "norma": "Portaria Interministerial 77/2008"
+   },
+   {
+    "desde": "2009-02",
+    "valor": 3218.9,
+    "norma": "Portaria Interministerial 48/2009"
+   },
+   {
+    "desde": "2010-01",
+    "valor": 3467.4,
+    "norma": "Portaria 333/2010"
+   },
+   {
+    "desde": "2011-01",
+    "valor": 3691.74,
+    "norma": "Portaria Interministerial 407/2011"
+   },
+   {
+    "desde": "2012-01",
+    "valor": 3916.2,
+    "norma": "Portaria Interministerial 2/2012"
+   },
+   {
+    "desde": "2013-01",
+    "valor": 4159,
+    "norma": "Portaria Interministerial 15/2013"
+   },
+   {
+    "desde": "2014-01",
+    "valor": 4390.24,
+    "norma": "Portaria Interministerial 19/2014"
+   },
+   {
+    "desde": "2015-01",
+    "valor": 4663.75,
+    "norma": "Portaria Interministerial 13/2015"
+   },
+   {
+    "desde": "2016-01",
+    "valor": 5189.82,
+    "norma": "Portaria Interministerial 1/2016"
+   },
+   {
+    "desde": "2017-01",
+    "valor": 5531.31,
+    "norma": "Portaria 8/2017"
+   },
+   {
+    "desde": "2018-01",
+    "valor": 5645.8,
+    "norma": "Portaria 15/2018"
+   },
+   {
+    "desde": "2019-01",
+    "valor": 5839.45,
+    "norma": "Portaria 9/2019"
+   },
+   {
+    "desde": "2020-01",
+    "valor": 6101.06,
+    "norma": "Portaria 914/2020"
+   },
+   {
+    "desde": "2021-01",
+    "valor": 6433.57,
+    "norma": "Portaria SEPRT/ME 477/2021"
+   },
+   {
+    "desde": "2022-01",
+    "valor": 7087.22,
+    "norma": "Portaria Interministerial MPS/MF 12/2022"
+   },
+   {
+    "desde": "2023-01",
+    "valor": 7507.49,
+    "norma": "Portaria Interministerial MPS/MF 26/2023"
+   },
+   {
+    "desde": "2024-01",
+    "valor": 7786.02,
+    "norma": "Portaria Interministerial MPS/MF 2/2024"
+   },
+   {
+    "desde": "2025-01",
+    "valor": 8157.41,
+    "norma": "Portaria Interministerial MPS/MF 6/2025"
+   },
+   {
+    "desde": "2026-01",
+    "valor": 8475.55,
+    "norma": "Portaria Interministerial MPS/MF 13/2026"
+   }
+  ]
+ },
+ "tabua": {
+  "ano": 2025,
+  "publicadaEm": "2026-12-03",
+  "norma": "IBGE, Tábua Completa de Mortalidade 2025, ambos os sexos, coluna E(x) (arquivo ambos_os_sexos.xlsx, SHA-256 a92c26a6...4319); Decreto 3.266/1999",
+  "conferidoEm": "2026-12-08",
+  "expectativa": {
+   "40": 40,
+   "41": 39.1,
+   "42": 38.2,
+   "43": 37.3,
+   "44": 36.4,
+   "45": 35.5,
+   "46": 34.6,
+   "47": 33.7,
+   "48": 32.8,
+   "49": 31.9,
+   "50": 31.1,
+   "51": 30.2,
+   "52": 29.3,
+   "53": 28.5,
+   "54": 27.6,
+   "55": 26.8,
+   "56": 26,
+   "57": 25.2,
+   "58": 24.3,
+   "59": 23.5,
+   "60": 22.7,
+   "61": 21.9,
+   "62": 21.2,
+   "63": 20.4,
+   "64": 19.6,
+   "65": 18.9,
+   "66": 18.2,
+   "67": 17.4,
+   "68": 16.7,
+   "69": 16,
+   "70": 15.3,
+   "71": 14.7,
+   "72": 14,
+   "73": 13.3,
+   "74": 12.6,
+   "75": 12,
+   "76": 11.4,
+   "77": 10.8,
+   "78": 10.2,
+   "79": 9.6,
+   "80": 9.1,
+   "81": 8.6,
+   "82": 8,
+   "83": 7.6,
+   "84": 7.1,
+   "85": 6.7,
+   "86": 6.3,
+   "87": 6,
+   "88": 5.7,
+   "89": 5.4,
+   "90": 5.1
+  }
+ },
+ "correcao": {
+  "fonte": "Banco Central do Brasil, SGS 188 (INPC) e 190 (IGP-DI); índice legal de cada período"
+ }
+}

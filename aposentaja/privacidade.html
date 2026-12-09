@@ -37,141 +37,113 @@
   .resumo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   a { color: var(--accent); overflow-wrap: anywhere; }
   li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--card); }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .tabela { overflow-x: auto; margin: 12px 0; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Política de Privacidade</h1>
-  <p class="sub">App AposentaJá · Última atualização: 14 de outubro de 2026</p>
-
+  <h1>Política de Privacidade do AposentaJá</h1>
+  <p class="sub">Última atualização: 09/12/2026</p>
   <div class="resumo">
-    <strong>Em resumo:</strong> o extrato do CNIS que você importa é lido <strong>no próprio aparelho</strong> e o
-    arquivo PDF é apagado logo depois da leitura. Os dados extraídos (vínculos, períodos, salários de contribuição e data
-    de nascimento) e os perfis que você cadastra ficam <strong>somente no seu aparelho</strong>: não temos servidor
-    próprio e nunca recebemos esses dados. Os anúncios são exibidos pelo Google AdMob, que coleta alguns dados técnicos
-    do aparelho, como explicado abaixo.
+  <p><strong>Em resumo</strong></p>
+  <ul>
+  <li>Os dados que você informa ou importa (perfis, vínculos, salários, datas) ficam <strong>só no seu aparelho</strong>. Não temos servidor para guardá-los e <strong>nunca os recebemos</strong>.</li>
+  <li>O app lê o extrato do CNIS no aparelho e apaga a cópia do PDF que usou. O arquivo original continua na pasta onde você o baixou: apague-o quando não precisar mais.</li>
+  <li>O app <strong>não guarda dados de saúde</strong>.</li>
+  <li>O app acessa a internet em quatro situações: <strong>anúncios</strong> (Google AdMob), <strong>tabelas oficiais</strong> (arquivo público no GitHub Pages), <strong>atualizações pelo ar</strong> (Expo) e <strong>compra do relatório</strong> (App Store ou Google Play). Nesses acessos, o servidor do serviço recebe o endereço IP do aparelho, como em qualquer acesso à internet. Na atualização pelo ar, o app também envia um <strong>identificador da instalação do app</strong> (um código gerado no próprio aparelho, sem ligação com o seu nome). Nenhum dado do seu CNIS ou dos seus perfis é enviado.</li>
+  <li>Para falar com a gente: lilianemiyamotoo@gmail.com.</li>
+  </ul>
   </div>
-
   <h2>1. Quem somos</h2>
-  <p>
-    O AposentaJá é um aplicativo independente que estima quando uma pessoa pode se aposentar pelo regime geral de
-    previdência (INSS) e quanto deve receber, desenvolvido por Liliane de Sousa Alves Miyamoto, pessoa física,
-    responsável pelo tratamento de dados descrito nesta política.
-  </p>
-  <p>
-    O app <strong>não tem vínculo com o INSS nem com o governo</strong>, não acessa sistemas do governo e não pede o
-    benefício por você. Ele apenas aplica as regras públicas da Previdência aos dados que você fornece.
-  </p>
-
+  <p>O AposentaJá é um aplicativo independente que estima quando uma pessoa pode se aposentar pelo regime geral de previdência (INSS) e, no relatório completo, o valor estimado do benefício. Foi desenvolvido por Liliane de Sousa Alves Miyamoto, pessoa física, responsável pelo tratamento de dados descrito nesta política (a "controladora"). Contato: lilianemiyamotoo@gmail.com.</p>
+  <p>O app <strong>não tem vínculo com o INSS nem com o governo</strong>, não acessa sistemas do governo e não pede o benefício por você. Ele apenas aplica as regras públicas da Previdência aos dados que você fornece.</p>
+  <p><strong>Porte e encarregado.</strong> Somos uma pessoa física que trata dados em pequena escala e nos enquadramos como agente de tratamento de pequeno porte (Resolução CD/ANPD nº 2/2022). Por isso não temos um encarregado nomeado; o contato acima recebe os seus pedidos e dúvidas.</p>
   <h2>2. O que fica guardado no seu aparelho</h2>
   <p>Tudo o que você informa ou importa fica apenas no armazenamento do app, no seu aparelho:</p>
   <ul>
-    <li>os perfis cadastrados (nome do perfil, sexo e data de nascimento), inclusive de outras pessoas que você
-      escolher incluir, como pais ou cônjuge — inclua dados de terceiros apenas com a autorização deles;</li>
-    <li>os dados lidos do extrato do CNIS: vínculos (nome do empregador ou origem, datas de início e fim, tipo de
-      contribuição), salários de contribuição por mês e indicadores de pendência;</li>
-    <li>os períodos que você digita ou corrige e as escolhas da simulação (continuar contribuindo, salário futuro);</li>
-    <li>a liberação do relatório completo (data e identificador da compra na loja) e preferências do app.</li>
+  <li>os <strong>perfis</strong> cadastrados (nome ou apelido do perfil, sexo e data de nascimento), inclusive de outras pessoas que você escolher incluir (veja a seção 3);</li>
+  <li>os dados lidos do <strong>extrato do CNIS</strong>: vínculos (nome da origem do vínculo, como o empregador, datas de início e fim, tipo de contribuição), salários de contribuição por mês e os códigos de indicadores que o extrato traz (por exemplo, pendência no cadastro ou exposição a agente nocivo), que o app usa para mostrar avisos;</li>
+  <li>os <strong>períodos</strong> que você digita ou corrige e as escolhas da simulação (continuar contribuindo, salário futuro);</li>
+  <li>a <strong>liberação do relatório completo</strong> (data e identificador da compra na loja) e as preferências do app.</li>
   </ul>
-  <p>
-    O app não guarda o número do CPF, do NIT, o nome da mãe nem o arquivo PDF do extrato. Os dados não são enviados para
-    nós nem para terceiros e são apagados quando você os exclui no app (em <em>Mais &gt; Apagar todos os dados</em>) ou
-    desinstala o app.
-  </p>
-
-  <h2>3. Com quem o app se conecta</h2>
+  <p>O app <strong>não guarda</strong> o seu CPF, o seu NIT, o nome da sua mãe nem o arquivo PDF do extrato. A origem do vínculo é guardada como aparece no extrato e, em alguns extratos, pode trazer o nome ou o número de CNPJ (ou, no caso de empregador pessoa física, de CPF) de quem pagou. Os dados não são enviados para nós nem para terceiros e são apagados quando você os exclui no app (em <em>Mais &gt; Apagar todos os dados</em>) ou desinstala o app. Atenção: apagar os dados do app também apaga a liberação do relatório completo neste aparelho.</p>
+  <p><strong>Dados de saúde.</strong> O app <strong>não pede e não guarda dados de saúde nem de deficiência</strong>. Casos como aposentadoria por deficiência ou por tempo especial <strong>não são calculados</strong>. Se o seu extrato do CNIS trouxer um indicador de que um vínculo teve exposição a agente nocivo, o app guarda esse código no aparelho só para mostrar o aviso de que esse caso não é calculado.</p>
+  <h2>3. Perfis de outras pessoas e senha do gov.br</h2>
+  <p>Você pode cadastrar perfis de outras pessoas, como pais ou cônjuge.</p>
   <ul>
-    <li>
-      <strong>Nenhum servidor nosso:</strong> o cálculo é feito no aparelho, com as tabelas oficiais (salário mínimo,
-      teto do INSS, índices de correção e expectativa de vida) que já vêm no app.
-    </li>
-    <li>
-      <strong>App Store e Google Play (compras):</strong> a compra do relatório completo é feita pela loja, de acordo
-      com a política dela. Não recebemos dados de cartão nem de pagamento.
-    </li>
-    <li>
-      <strong>Google AdMob (anúncios):</strong> os anúncios mantêm o app gratuito. O SDK do Google Mobile Ads pode
-      coletar o endereço IP (que permite estimar a região aproximada do aparelho), o identificador de publicidade do
-      aparelho, informações sobre os anúncios exibidos e as interações com eles, dados de desempenho do app e registros
-      de falhas. Esses dados são tratados pelo Google para exibir anúncios, medir seu desempenho e prevenir fraudes.
-      Os dados do seu CNIS e dos seus perfis <strong>não</strong> são compartilhados com o AdMob. Veja a
-      <a href="https://policies.google.com/privacy">política de privacidade do Google</a> e
-      <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de apps que usam seus
-      serviços</a>.
-    </li>
+  <li>Inclua dados de terceiros <strong>só com a autorização deles</strong>. Você é quem decide incluir e quem responde por isso.</li>
+  <li>Use um apelido ("Mãe") no lugar do nome completo.</li>
+  <li>Os dados desses perfis ficam <strong>só no seu aparelho</strong>, como os seus, e você pode apagar cada perfil a qualquer momento.</li>
+  <li>Para importar o CNIS de outra pessoa, peça que <strong>ela mesma baixe o extrato</strong> no Meu INSS e envie o PDF para você. <strong>Nunca peça nem digite a senha do gov.br de outra pessoa.</strong> A senha é pessoal, e quem a usa em nome de outra pessoa pode ser vítima ou autor de fraude. O app só lê o PDF.</li>
+  <li>O PDF do extrato tem CPF e dados de renda. Compartilhe só com pessoas de confiança e apague depois de importar.</li>
   </ul>
-
-  <h2>4. Anúncios personalizados e consentimento</h2>
+  <p>Quanto à nossa responsabilidade: como os dados desses perfis ficam só no seu aparelho e nós não os recebemos, a desenvolvedora não tem acesso a eles.</p>
+  <h2>4. Com quem o app se conecta</h2>
+  <p><strong>Nenhum servidor nosso guarda seus dados.</strong> O cálculo é feito no aparelho. O app se conecta a:</p>
+  <p><strong>a) App Store e Google Play (compras).</strong> A compra do relatório completo é feita pela loja, de acordo com a política dela. Não recebemos dados de cartão nem de pagamento. Se você pedir reembolso por e-mail, podemos receber o nome da loja, a data e o identificador do pedido, que usamos só para providenciar a devolução.</p>
+  <p><strong>b) Google AdMob (anúncios).</strong> Os anúncios mantêm o app gratuito. O SDK do Google Mobile Ads pode coletar o endereço IP (que permite estimar a região aproximada do aparelho), o identificador de publicidade, informações sobre os anúncios exibidos e as interações com eles, dados de desempenho do app e registros de falhas. Esses dados são tratados pelo Google para exibir anúncios, medir o desempenho e prevenir fraudes. Os dados do seu CNIS e dos seus perfis <strong>não</strong> são compartilhados com o AdMob. Veja a <a href="https://policies.google.com/privacy" rel="noopener">política de privacidade do Google</a> e <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">como o Google usa dados de apps que usam seus serviços</a>.</p>
+  <p><strong>c) Tabelas oficiais (GitHub Pages).</strong> O app baixa da internet um arquivo público com as tabelas usadas no cálculo: salário mínimo, teto do INSS, índices de correção (INPC) e expectativa de vida (tábua do IBGE). O arquivo fica no GitHub Pages, serviço do GitHub (empresa do grupo Microsoft). O app faz esse acesso ao ser aberto, no máximo uma vez a cada 24 horas (e de novo depois de 3 horas, se a tentativa falhar). <strong>O app não envia nenhum dado seu ou dos seus perfis, nem identificador, nessa consulta.</strong> Mas, como em qualquer acesso à internet, o GitHub recebe o <strong>endereço IP</strong> e o <strong>tipo de aplicativo e de aparelho (user agent)</strong> e pode guardá-los segundo a política dele (<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">política de privacidade do GitHub</a>). A desenvolvedora não recebe esses registros. Se você estiver sem internet ou o arquivo não for válido, o app usa as tabelas que já vêm instaladas e avisa o ano delas.</p>
+  <p><strong>d) Atualizações pelo ar (Expo).</strong> O app consulta os servidores da Expo (u.expo.dev) para saber se há uma atualização de textos e correções, sem precisar de uma nova versão na loja. Nessa consulta, a Expo recebe:</p>
   <ul>
-    <li>
-      <strong>Consentimento:</strong> quando a lei da sua região exige, o app mostra o formulário de consentimento do
-      Google antes de exibir anúncios. Quando disponível, você pode rever sua escolha em
-      <em>Mais &gt; Privacidade dos anúncios</em>.
-    </li>
-    <li>
-      <strong>iPhone:</strong> o app pede sua permissão (App Tracking Transparency) antes de usar o identificador de
-      publicidade. Se você não permitir, os anúncios continuam, mas não são personalizados. Você pode mudar essa escolha
-      a qualquer momento em Ajustes &gt; Privacidade e Segurança &gt; Rastreamento.
-    </li>
-    <li>
-      <strong>Android:</strong> você pode redefinir ou excluir o ID de publicidade nas configurações do aparelho, na
-      seção de anúncios do Google. Sem ele, os anúncios não são personalizados.
-    </li>
-    <li>Quem compra o relatório completo usa o app sem anúncios.</li>
+  <li>o <strong>sistema do aparelho</strong> (Android ou iPhone), a <strong>versão do app</strong> (1.0.2) e o <strong>canal</strong> de distribuição do app;</li>
+  <li>os códigos das atualizações que o app está usando e das que falharam;</li>
+  <li>um <strong>identificador da instalação do app</strong> (o "EAS-Client-ID"): um código gerado no próprio aparelho quando o app é instalado, que não tem ligação com o seu nome, e-mail, telefone ou CPF e que a Expo usa para entregar a versão certa e contar quantas instalações estão ativas. Ele permanece no aparelho enquanto o app estiver instalado e deixa de existir quando você desinstala o app;</li>
+  <li>o <strong>endereço IP</strong> e o <strong>tipo de aplicativo e de aparelho (user agent)</strong>, como em qualquer acesso à internet.</li>
   </ul>
-
-  <h2>5. Notificações</h2>
-  <p>
-    Os avisos (contagem regressiva para a aposentadoria, regra cumprida e mudança das regras na virada do ano) são
-    <strong>agendados no próprio aparelho</strong>. O app não usa serviço de notificação remota nem guarda
-    identificadores para enviar mensagens. Você pode desligar as notificações nas configurações do aparelho.
-  </p>
-
-  <h2>6. Relatório em PDF e compartilhamento</h2>
-  <p>
-    O relatório em PDF é gerado no aparelho. Ao tocar em “Gerar PDF”, o app abre a tela de compartilhamento do sistema:
-    o arquivo é salvo ou enviado pelo aplicativo que você escolher (por exemplo, e-mail ou WhatsApp), de acordo com a
-    política dele. Não recebemos nenhuma cópia. O relatório contém os dados do perfil; compartilhe-o só com quem você
-    confia.
-  </p>
-
-  <h2>7. Finalidades e bases legais</h2>
-  <p>
-    Nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018), os dados que você informa são tratados no seu
-    aparelho para fazer o cálculo que você pediu (execução do serviço, art. 7º, V). Os dados técnicos usados pelos
-    anúncios são tratados com base no legítimo interesse (art. 7º, IX), e os anúncios personalizados dependem do seu
-    consentimento (art. 7º, I), que pode ser negado ou revogado a qualquer momento, como descrito no item 4.
-  </p>
-  <p>Não vendemos dados pessoais e não os compartilhamos com ninguém além dos serviços citados no item 3.</p>
-
-  <h2>8. Idade</h2>
-  <p>
-    O app é destinado a adultos. Ele não é direcionado a crianças e adolescentes e não coleta intencionalmente dados
-    deles.
-  </p>
-
-  <h2>9. Seus direitos</h2>
-  <p>
-    Você tem os direitos previstos no art. 18 da LGPD, como confirmação, acesso, correção e eliminação de dados. Como os
-    dados do app ficam apenas no seu aparelho, você pode consultá-los, corrigi-los e apagá-los a qualquer momento no
-    próprio app. Pedidos relativos aos dados de anúncios devem ser feitos também ao Google, pelas ferramentas indicadas
-    na política dele. Para qualquer dúvida sobre esta política, fale conosco pelo contato abaixo.
-  </p>
-
-  <h2>10. Segurança</h2>
-  <p>
-    Os dados ficam na área reservada do app, protegida pelo sistema do aparelho. Como eles incluem informações da sua
-    vida profissional, recomendamos manter o aparelho com bloqueio de tela.
-  </p>
-
-  <h2>11. Alterações</h2>
-  <p>
-    Esta política pode ser atualizada, por exemplo, se o app ganhar novos recursos. A data da última atualização fica no
-    topo desta página.
-  </p>
-
-  <h2>12. Contato</h2>
-  <p>Dúvidas, pedidos ou sugestões: <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
+  <p>Nenhum dado dos seus perfis ou do CNIS, nenhum valor e nenhum identificador de publicidade é enviado nessa consulta. A Expo é prestadora de serviço da desenvolvedora e trata esses dados segundo a <a href="https://expo.dev/privacy" rel="noopener">política de privacidade da Expo</a>. Como o identificador da instalação permite reconhecer o mesmo aparelho em consultas diferentes, tratamos esse código como dado pessoal.</p>
+  <p><strong>e) E-mail de contato.</strong> Se você nos escrever, recebemos o seu endereço de e-mail e o que você escrever. Usamos só para responder e, se for o caso, providenciar um reembolso. Guardamos a conversa por até 12 meses depois de resolvida; registros de reembolso podem ficar por até 5 anos, prazo em que podem ser exigidos pela lei do consumidor.</p>
+  <h2>5. Transferência para outros países</h2>
+  <p>O Google (AdMob), o GitHub e a Expo podem tratar dados em servidores fora do Brasil, inclusive nos Estados Unidos. No caso do aplicativo, quem envia as informações técnicas (como o IP e o identificador da instalação) é o próprio aparelho, na conexão com esses serviços. Nós <strong>não enviamos</strong> dados pessoais do CNIS ou dos perfis para o exterior. Cada serviço adota as garantias e os mecanismos de transferência que declara em sua política (LGPD, arts. 33 a 36).</p>
+  <h2>6. Anúncios personalizados e consentimento</h2>
+  <ul>
+  <li><strong>Consentimento:</strong> quando a lei da sua região exige, o app mostra o formulário de consentimento do Google antes de exibir anúncios. Quando disponível, você pode rever sua escolha em <em>Mais &gt; Privacidade dos anúncios</em>.</li>
+  <li><strong>iPhone:</strong> o app pede sua permissão (App Tracking Transparency) antes de usar o identificador de publicidade. Se você não permitir, os anúncios continuam, mas não são personalizados. Você pode mudar essa escolha em Ajustes &gt; Privacidade e Segurança &gt; Rastreamento. Essa permissão <strong>não</strong> controla o identificador da instalação da atualização pelo ar (seção 4(d)), que não é usado para publicidade.</li>
+  <li><strong>Android:</strong> você pode redefinir ou excluir o ID de publicidade nas configurações do aparelho, na seção de anúncios do Google. Sem ele, os anúncios não são personalizados.</li>
+  <li>Quem compra o relatório completo usa o app <strong>sem anúncios</strong>, neste aparelho.</li>
+  </ul>
+  <h2>7. Notificações</h2>
+  <p>Os avisos (contagem regressiva para a data estimada, regra cumprida e mudança de requisito na virada do ano) são <strong>agendados no próprio aparelho</strong>. O app não usa serviço de notificação remota nem guarda identificadores para enviar mensagens. Quando há mais de um perfil, o título do aviso mostra o nome ou apelido do perfil, e ele pode aparecer na tela bloqueada: se isso incomodar, use apelidos ou oculte o conteúdo das notificações nas configurações do aparelho. Você pode desligar as notificações a qualquer momento nas configurações do aparelho.</p>
+  <h2>8. Relatório em PDF</h2>
+  <ul>
+  <li>O relatório em PDF é gerado <strong>no aparelho</strong>. Ao tocar em "Gerar PDF", o app abre a tela de compartilhamento do sistema: o arquivo é salvo ou enviado pelo aplicativo que você escolher (por exemplo, e-mail ou WhatsApp), de acordo com a política dele. <strong>Nós não recebemos nenhuma cópia.</strong></li>
+  <li>O PDF traz o nome ou apelido do perfil, o <strong>mês e o ano</strong> de nascimento (não o dia), o sexo, os períodos de contribuição com a origem de cada vínculo como consta no extrato, e os resultados da simulação. Ele <strong>não traz o seu CPF</strong>. Compartilhe só com quem você confia: depois de enviado, o arquivo passa a ser controlado por quem o recebeu.</li>
+  <li>Se você tiver dúvidas ou precisar de ajuda com um arquivo, escreva para lilianemiyamotoo@gmail.com.</li>
+  </ul>
+  <h2>9. Finalidades e bases legais</h2>
+  <p>Nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018):</p>
+  <div class="tabela"><table><thead><tr><th>O que fazemos</th><th>Para quê</th><th>Base legal</th></tr></thead><tbody>
+  <tr><td>Tratar no aparelho os dados que você informa ou importa</td><td>Fazer o cálculo que você pediu</td><td>Execução do serviço pedido por você (art. 7º, V)</td></tr>
+  <tr><td>Consultar o arquivo de tabelas no GitHub</td><td>Manter o cálculo com as tabelas oficiais</td><td>Legítimo interesse (art. 7º, IX) e execução do serviço (art. 7º, V). Só o IP e dados técnicos da conexão são tratados pelo provedor.</td></tr>
+  <tr><td>Consultar as atualizações pelo ar na Expo (inclui o identificador da instalação)</td><td>Entregar correções de textos e erros e a versão certa do app, e saber quantas instalações estão ativas</td><td>Legítimo interesse (art. 7º, IX) e execução do serviço (art. 7º, V)</td></tr>
+  <tr><td>Anúncios (AdMob): dados técnicos</td><td>Exibir anúncios, medir desempenho e prevenir fraudes</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+  <tr><td>Anúncios personalizados</td><td>Personalizar os anúncios</td><td>Consentimento (art. 7º, I), que você pode negar ou revogar a qualquer momento (seção 6)</td></tr>
+  <tr><td>E-mail de contato e pedidos de reembolso</td><td>Responder e atender o seu pedido</td><td>Execução do serviço e cumprimento de obrigação legal (art. 7º, V e II)</td></tr>
+  </tbody></table></div>
+  <p>Não vendemos dados pessoais e não os compartilhamos com ninguém além dos serviços citados na seção 4. O cálculo é automático, mas é só uma estimativa que você pediu: o app não toma nenhuma decisão sobre você.</p>
+  <h2>10. Quanto tempo guardamos</h2>
+  <ul>
+  <li><strong>No aparelho:</strong> até você apagar (em <em>Mais &gt; Apagar todos os dados</em>, ou apagando um perfil) ou desinstalar o app.</li>
+  <li><strong>E-mails de contato e reembolso:</strong> veja a seção 4(e).</li>
+  <li><strong>Provedores externos (Google, GitHub, Expo):</strong> pelo prazo que eles indicam nas políticas próprias. A desenvolvedora não controla esses prazos.</li>
+  </ul>
+  <h2>11. Idade</h2>
+  <p>O app é destinado a <strong>adultos</strong>. Ele não é direcionado a crianças e adolescentes e não coleta intencionalmente dados deles.</p>
+  <h2>12. Seus direitos</h2>
+  <p>Você tem os direitos do art. 18 da LGPD: confirmação de que tratamos dados, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre com quem os dados são compartilhados, informação sobre a possibilidade de não consentir e revogação do consentimento.</p>
+  <ul>
+  <li><strong>Dados no aparelho:</strong> você mesmo pode consultar, corrigir e apagar os dados a qualquer momento no app.</li>
+  <li><strong>Dados do e-mail de contato:</strong> peça para lilianemiyamotoo@gmail.com e atenderemos. Respondemos em até 5 dias úteis.</li>
+  <li><strong>Anúncios, tabelas e atualizações:</strong> peça também ao Google, ao GitHub e à Expo, pelos canais deles. Quanto ao identificador da instalação da Expo, desinstalar o app o encerra.</li>
+  <li><strong>Prazo:</strong> confirmamos a existência de tratamento e fornecemos o acesso a seus dados de forma imediata (formato simplificado) ou, se for um pedido de declaração completa, em até <strong>15 dias</strong> a partir do requerimento (LGPD, art. 19).  Se não conseguirmos atender, explicamos o motivo.</li>
+  <li><strong>Autoridade:</strong> se achar que seus direitos não foram respeitados, você pode reclamar à <strong>Agência Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd/pt-br" rel="noopener">gov.br/anpd</a>.</li>
+  </ul>
+  <h2>13. Segurança e incidentes</h2>
+  <p>Os dados ficam na área reservada do app, protegida pelo sistema do aparelho. Como incluem informações da sua vida profissional, recomendamos manter o aparelho com bloqueio de tela. As informações trocadas com as tabelas e com as atualizações na internet seguem em conexão protegida (HTTPS). Como não temos servidor com seus dados, um incidente em nosso lado atingiria no máximo as mensagens de contato. Se houver um incidente que possa trazer risco ou dano relevante a você, avisaremos você e a ANPD nos termos da lei (LGPD, art. 48).</p>
+  <h2>14. Alterações e contato</h2>
+  <p>Esta política pode ser atualizada, por exemplo, se o app ganhar novos recursos. A data da última atualização fica no topo desta página. Mudanças importantes serão avisadas no app ou no site.</p>
+  <p>Dúvidas, pedidos ou sugestões: lilianemiyamotoo@gmail.com.</p>
 </main>
 </body>
 </html>
