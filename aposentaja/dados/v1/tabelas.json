@@ -1,9 +1,9 @@
 {
  "esquema": 1,
- "publicadoEm": "2026-12-08T19:39:58Z",
+ "publicadoEm": "2026-12-12T04:00:38Z",
  "salarioMinimo": {
   "fonte": "Banco Central do Brasil, SGS 1619; entradas manuais (decreto) prevalecem sobre o SGS na mesma competência",
-  "conferidoEm": "2026-12-08",
+  "conferidoEm": "2026-12-12",
   "vigencias": [
    {
     "desde": "1994-07",
@@ -338,8 +338,8 @@
  },
  "correcao": {
   "fonte": "Banco Central do Brasil, SGS 188 (INPC) e 190 (IGP-DI); índice legal de cada período",
-  "conferidoEm": "2026-12-08",
-  "ultimaCompetencia": "2026-10",
+  "conferidoEm": "2026-12-12",
+  "ultimaCompetencia": "2026-11",
   "percentuais": {
    "1994-07": 7.75,
    "1994-08": 1.85,
@@ -728,7 +728,8 @@
    "2026-07": -0.01,
    "2026-08": -0.32,
    "2026-09": 0.82,
-   "2026-10": 0.22
+   "2026-10": 0.22,
+   "2026-11": 0.41
   }
  },
  "tabua": {
