@@ -1,122 +1,122 @@
 {
  "semana": {
+  "inicio": "2026-12-13",
+  "fim": "2026-12-19"
+ },
+ "anterior": {
   "inicio": "2026-12-06",
   "fim": "2026-12-12"
  },
- "anterior": {
-  "inicio": "2026-11-29",
-  "fim": "2026-12-05"
- },
- "geradoEm": "2026-12-12T05:42:27.444Z",
- "fonte": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_12_06-2026_12_12.xlsx",
+ "geradoEm": "2026-12-19T16:52:49.402Z",
+ "fonte": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_12_13-2026_12_19.xlsx",
  "ufs": {
   "AC": {
    "postos": 15,
-   "bytes": 7307
+   "bytes": 7347
   },
   "AL": {
    "postos": 59,
-   "bytes": 23801
+   "bytes": 23778
   },
   "AM": {
    "postos": 55,
-   "bytes": 20713
+   "bytes": 20604
   },
   "AP": {
-   "postos": 18,
-   "bytes": 6518
+   "postos": 6,
+   "bytes": 2934
   },
   "BA": {
-   "postos": 220,
-   "bytes": 96310
+   "postos": 216,
+   "bytes": 94292
   },
   "CE": {
-   "postos": 145,
-   "bytes": 58087
+   "postos": 137,
+   "bytes": 54940
   },
   "DF": {
    "postos": 50,
-   "bytes": 18221
+   "bytes": 18266
   },
   "ES": {
-   "postos": 89,
-   "bytes": 36555
+   "postos": 86,
+   "bytes": 35903
   },
   "GO": {
-   "postos": 167,
-   "bytes": 70071
+   "postos": 179,
+   "bytes": 73771
   },
   "MA": {
-   "postos": 111,
-   "bytes": 44848
+   "postos": 109,
+   "bytes": 44327
   },
   "MG": {
    "postos": 441,
-   "bytes": 185303
+   "bytes": 183094
   },
   "MS": {
-   "postos": 59,
-   "bytes": 23989
+   "postos": 60,
+   "bytes": 24547
   },
   "MT": {
-   "postos": 84,
-   "bytes": 35090
+   "postos": 85,
+   "bytes": 35313
   },
   "PA": {
-   "postos": 86,
-   "bytes": 33261
+   "postos": 95,
+   "bytes": 36126
   },
   "PB": {
-   "postos": 66,
-   "bytes": 28285
+   "postos": 67,
+   "bytes": 28745
   },
   "PE": {
-   "postos": 183,
-   "bytes": 75062
+   "postos": 175,
+   "bytes": 72265
   },
   "PI": {
-   "postos": 53,
-   "bytes": 20938
+   "postos": 54,
+   "bytes": 21071
   },
   "PR": {
-   "postos": 297,
-   "bytes": 121114
+   "postos": 266,
+   "bytes": 108839
   },
   "RJ": {
-   "postos": 326,
-   "bytes": 139622
+   "postos": 289,
+   "bytes": 124299
   },
   "RN": {
-   "postos": 24,
-   "bytes": 11816
+   "postos": 29,
+   "bytes": 13435
   },
   "RO": {
-   "postos": 61,
-   "bytes": 26878
+   "postos": 64,
+   "bytes": 27724
   },
   "RR": {
    "postos": 15,
-   "bytes": 6912
+   "bytes": 6919
   },
   "RS": {
-   "postos": 330,
-   "bytes": 139538
+   "postos": 336,
+   "bytes": 142336
   },
   "SC": {
-   "postos": 170,
-   "bytes": 69823
+   "postos": 169,
+   "bytes": 69441
   },
   "SE": {
    "postos": 33,
-   "bytes": 14101
+   "bytes": 13804
   },
   "SP": {
-   "postos": 1153,
-   "bytes": 468445
+   "postos": 1216,
+   "bytes": 490045
   },
   "TO": {
-   "postos": 50,
-   "bytes": 21826
+   "postos": 45,
+   "bytes": 20211
   }
  }
 }
