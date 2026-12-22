@@ -37,132 +37,149 @@
   .resumo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   a { color: var(--accent); overflow-wrap: anywhere; }
   li { margin: 6px 0; }
+  .tabela { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
 </style>
 </head>
 <body>
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="sub">App AbasteCerto · Última atualização: 16 de outubro de 2026</p>
+  <p class="sub">App AbasteCerto · Última atualização: 22 de dezembro de 2026</p>
 
-  <div class="resumo">
-    <strong>Em resumo:</strong> seus carros, abastecimentos e favoritos ficam <strong>somente no seu aparelho</strong>:
-    não temos servidor próprio, não pedimos cadastro e nunca recebemos esses dados. A localização é usada
-    <strong>só com o app aberto</strong>, para descobrir a sua cidade e medir a distância até os postos, e não é guardada
-    nem enviada para nós. Os anúncios são exibidos pelo Google AdMob, que coleta alguns dados técnicos do aparelho, como
-    explicado abaixo.
-  </div>
+  <div class="resumo"><strong>Em resumo:</strong> não temos servidor próprio, não pedimos cadastro e não recebemos os seus carros, abastecimentos nem favoritos. Esses dados ficam no seu aparelho; se o backup automático do Android estiver ligado, o Google também pode guardar uma cópia deles. A localização é usada <strong>só com o app aberto</strong>, para achar a sua cidade e medir a distância até os postos; guardamos apenas a cidade e a UF. Os anúncios, que mantêm o app gratuito, são exibidos pelo Google AdMob e podem ser personalizados; você pode recusar a personalização, como explicado no item 5.</div>
 
   <h2>1. Quem somos</h2>
-  <p>
-    O AbasteCerto é um aplicativo independente que compara o custo da gasolina e do etanol para o seu carro e mostra os
-    postos da sua cidade com os preços pesquisados pela ANP. Foi desenvolvido por Liliane de Sousa Alves Miyamoto, pessoa
-    física, responsável pelo tratamento de dados descrito nesta política.
-  </p>
-  <p>
-    O app <strong>não tem vínculo com a ANP, o Inmetro ou o governo</strong>. Ele usa dados públicos divulgados por
-    esses órgãos.
-  </p>
+  <p>O AbasteCerto é um aplicativo independente que compara o custo da gasolina e do etanol para o seu carro e mostra os postos da sua cidade com os preços pesquisados pela ANP. Foi desenvolvido por Liliane de Sousa Alves Miyamoto, pessoa física, responsável (controladora) pelo tratamento de dados descrito nesta política.</p>
+  <p>O app <strong>não tem vínculo com a ANP, o Inmetro ou o governo</strong>. Ele usa dados públicos divulgados por esses órgãos.</p>
+  <p>Canal para dúvidas e pedidos de titulares de dados: <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
 
   <h2>2. O que fica guardado no seu aparelho</h2>
   <ul>
     <li>os carros cadastrados (nome, se é flex, consumo, capacidade do tanque e onde você mais roda);</li>
     <li>os abastecimentos registrados (data, combustível, litros, valor e quilometragem do odômetro);</li>
-    <li>a cidade escolhida, os postos favoritos e preferências do app;</li>
+    <li>a cidade e a UF escolhidas ou detectadas, os postos favoritos e as preferências do app;</li>
     <li>uma cópia dos preços e do cadastro de postos baixados, para o app funcionar sem internet.</li>
   </ul>
-  <p>
-    Esses dados não são enviados para nós nem para terceiros e são apagados quando você os exclui no app ou desinstala o
-    app.
-  </p>
+  <p>Não temos acesso a esses dados. Eles saem do aparelho somente no backup descrito no item 7 e nas conexões descritas nos itens 3 e 4. Você pode apagá-los no app ou desinstalando o app (veja o item 9 sobre o backup).</p>
 
   <h2>3. Localização</h2>
-  <p>
-    Com a sua permissão, o app lê a localização <strong>apenas enquanto está aberto</strong> (nunca em segundo plano)
-    para descobrir a cidade em que você está e calcular a distância até cada posto. Para transformar a posição em nome de
-    cidade, e o endereço de um posto em ponto no mapa, o app usa o serviço de mapas do próprio sistema do aparelho (Google
-    no Android, Apple no iPhone), que recebe as coordenadas ou o endereço consultado, de acordo com a política dessas
-    empresas. O app guarda só o nome da cidade, não a sua posição. Se você não permitir, basta escolher o estado e a
-    cidade na lista; os postos aparecem sem a distância.
-  </p>
+  <p>Com a sua permissão, o app lê a localização <strong>apenas enquanto está aberto</strong> (nunca em segundo plano) para descobrir a cidade em que você está e calcular a distância até cada posto.</p>
+  <ul>
+    <li><strong>A sua posição</strong> fica só na memória do app, enquanto ele calcula as distâncias. O app <strong>guarda apenas a cidade e a UF</strong>, não a posição.</li>
+    <li>Para transformar a posição em nome de cidade, o app usa o <strong>serviço de endereços do sistema do aparelho</strong> (Google no Android, Apple no iPhone), que recebe a posição, de acordo com a política dessas empresas. Essa informação não é enviada a nenhum servidor nosso.</li>
+    <li>O app também converte em coordenadas os <strong>endereços públicos dos postos</strong> (dados do cadastro da ANP), usando o mesmo serviço do sistema. Esses endereços são de estabelecimentos, não são dados seus.</li>
+    <li>Se você não permitir a localização, basta escolher o estado e a cidade na lista; os postos aparecem sem a distância. Você pode retirar a permissão a qualquer momento nas configurações do aparelho.</li>
+  </ul>
 
   <h2>4. Com quem o app se conecta</h2>
   <ul>
-    <li>
-      <strong>Preços da semana:</strong> o app baixa o arquivo de preços do seu estado do nosso site, hospedado no GitHub
-      Pages. O GitHub recebe o endereço IP do aparelho e qual estado foi baixado, como em qualquer acesso a um site.
-    </li>
-    <li>
-      <strong>Cadastro de postos da ANP:</strong> para mostrar endereço, bandeira, produtos e a posição dos postos, o app
-      consulta o serviço público de revendedores da ANP, informando a cidade ou o CNPJ dos postos. A ANP recebe o
-      endereço IP do aparelho, mas nenhum dado seu ou do seu carro.
-    </li>
-    <li>
-      <strong>Rotas:</strong> ao tocar em “Traçar rota”, o app abre o aplicativo de mapas que você escolher (Google Maps,
-      Waze ou Apple Maps) com o destino do posto. A partir daí vale a política desse aplicativo.
-    </li>
-    <li>
-      <strong>App Store e Google Play (compras):</strong> a compra para remover os anúncios é feita pela loja, de acordo
-      com a política dela. Não recebemos dados de cartão nem de pagamento.
-    </li>
-    <li>
-      <strong>Google AdMob (anúncios):</strong> os anúncios mantêm o app gratuito. O SDK do Google Mobile Ads pode
-      coletar o endereço IP (que permite estimar a região aproximada do aparelho), o identificador de publicidade do
-      aparelho, informações sobre os anúncios exibidos e as interações com eles, dados de desempenho do app e registros
-      de falhas. Esses dados são tratados pelo Google para exibir anúncios, medir seu desempenho e prevenir fraudes. Seus
-      carros, abastecimentos e a sua localização <strong>não</strong> são repassados pelo app ao AdMob. Veja a
-      <a href="https://policies.google.com/privacy">política de privacidade do Google</a> e
-      <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de apps que usam seus
-      serviços</a>.
-    </li>
+    <li><strong>Preços da semana (nosso site, no GitHub Pages):</strong> o app baixa o arquivo de preços do seu estado. O GitHub recebe o endereço IP do aparelho e qual arquivo foi baixado, como em qualquer acesso a um site. Não usamos esses registros e não os recebemos.</li>
+    <li><strong>Cadastro de postos da ANP:</strong> para mostrar endereço, bandeira, produtos e a posição dos postos, o app consulta o serviço público de revendedores da ANP, informando a cidade ou o CNPJ dos postos. A ANP recebe o endereço IP do aparelho, mas nenhum dado seu ou do seu carro.</li>
+    <li><strong>Rotas:</strong> ao pedir a rota até um posto, o app abre o aplicativo de mapas que você escolher (Google Maps, Waze ou Apple Maps) com o destino do posto. A partir daí vale a política desse aplicativo.</li>
+    <li><strong>Loja do app (Mercado Livre e Shopee):</strong> o app mostra ofertas de produtos do próprio desenvolvedor, vendidos no Mercado Livre e na Shopee. Ao tocar, o navegador abre a página da loja, que passa a tratar os seus dados conforme a política dela. O app não envia dados seus a esses sites e <strong>não recebe comissão de afiliado</strong>.</li>
+    <li><strong>App Store e Google Play (compras):</strong> a compra para remover os anúncios é feita pela loja, de acordo com a política dela. Não recebemos dados de cartão nem de pagamento.</li>
+    <li><strong>Google AdMob (anúncios):</strong> veja os itens 5 e 6.</li>
+    <li><strong>Backup do Android (Google):</strong> veja o item 7.</li>
   </ul>
 
-  <h2>5. Anúncios personalizados e consentimento</h2>
+  <h2>5. Anúncios, personalização e como recusar</h2>
+  <p>Os anúncios mantêm o app gratuito. Eles são exibidos pelo <strong>Google AdMob</strong>. O SDK do Google Mobile Ads pode coletar o endereço IP (que permite estimar a região aproximada do aparelho), o identificador de publicidade, informações sobre os anúncios exibidos e as interações com eles, dados de desempenho do app e registros de falhas. O Google usa esses dados para exibir anúncios, medir seu desempenho, prevenir fraudes e, quando permitido, <strong>personalizar os anúncios</strong> com base no seu uso de aplicativos. Os seus carros, abastecimentos e a sua localização <strong>não</strong> são repassados pelo app ao AdMob. Veja a <a href="https://policies.google.com/privacy">política de privacidade do Google</a> e <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de apps que usam seus serviços</a>.</p>
+  <p><strong>No Brasil, o app não mostra formulário de consentimento para anúncios.</strong> Os anúncios, inclusive os personalizados, são tratados com base no <strong>legítimo interesse</strong> (item 6). Você pode se opor à personalização a qualquer momento:</p>
   <ul>
-    <li>
-      <strong>Consentimento:</strong> quando a lei da sua região exige, o app mostra o formulário de consentimento do
-      Google antes de exibir anúncios. Quando disponível, você pode rever sua escolha em
-      <em>Mais &gt; Privacidade dos anúncios</em>.
-    </li>
-    <li>
-      <strong>iPhone:</strong> o app pede sua permissão (App Tracking Transparency) antes de usar o identificador de
-      publicidade. Se você não permitir, os anúncios continuam, mas não são personalizados. Você pode mudar essa escolha
-      a qualquer momento em Ajustes &gt; Privacidade e Segurança &gt; Rastreamento.
-    </li>
-    <li>
-      <strong>Android:</strong> você pode redefinir ou excluir o ID de publicidade nas configurações do aparelho, na
-      seção de anúncios do Google. Sem ele, os anúncios não são personalizados.
-    </li>
-    <li>Quem compra “Remover anúncios” usa o app sem anúncios.</li>
+    <li><strong>Android:</strong> redefina ou exclua o ID de publicidade nas configurações do aparelho, na seção de anúncios do Google (o caminho exato varia conforme a versão do Android e o fabricante). Sem o ID, os anúncios continuam, mas não são personalizados.</li>
+    <li><strong>iPhone:</strong> o app pede a sua permissão (App Tracking Transparency, ATT) antes de usar o identificador de publicidade. Se você não permitir, os anúncios continuam, mas não são personalizados. Você pode mudar essa escolha em Ajustes &gt; Privacidade e Segurança &gt; Rastreamento. No iPhone, a personalização depende da sua permissão.</li>
+    <li><strong>Em qualquer aparelho:</strong> a compra de "Remover anúncios" faz o app funcionar sem anúncios.</li>
+    <li>Onde a lei local exigir (por exemplo, no Espaço Econômico Europeu), o app mostra o formulário de consentimento do Google, e você pode rever a escolha em <em>Mais &gt; Privacidade dos anúncios</em>, quando disponível.</li>
+    <li>Você também pode pedir ao Google o controle dos seus anúncios pelas ferramentas dele. Endereço: <a href="https://myadcenter.google.com">https://myadcenter.google.com</a> (Minha Central de Anúncios).</li>
   </ul>
 
-  <h2>6. Finalidades e bases legais</h2>
-  <p>
-    Nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018), os dados que você informa e a localização são
-    tratados no seu aparelho para prestar o serviço que você pediu (execução do serviço, art. 7º, V). Os dados técnicos
-    usados pelos anúncios são tratados com base no legítimo interesse (art. 7º, IX), e os anúncios personalizados
-    dependem do seu consentimento (art. 7º, I), que pode ser negado ou revogado a qualquer momento, como descrito no
-    item 5.
-  </p>
-  <p>Não vendemos dados pessoais e não os compartilhamos com ninguém além dos serviços citados nos itens 3 e 4.</p>
+  <h2>6. Finalidades e bases legais (LGPD, Lei 13.709/2018)</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>O que fazemos</th><th>Finalidade</th><th>Base legal</th></tr></thead>
+    <tbody>
+      <tr><td>Guardar no aparelho carros, abastecimentos, favoritos e cidade; calcular custos e distâncias</td><td>Prestar o serviço que você pediu</td><td>Execução do serviço a pedido do titular (art. 7º, V)</td></tr>
+      <tr><td>Ler a localização com o app aberto e consultar o serviço de endereços do sistema</td><td>Achar a cidade e medir a distância</td><td>Execução do serviço (art. 7º, V), com a sua permissão no aparelho</td></tr>
+      <tr><td>Baixar preços (GitHub) e cadastro de postos (ANP)</td><td>Mostrar preços e postos</td><td>Execução do serviço (art. 7º, V)</td></tr>
+      <tr><td>Compra de "Remover anúncios"</td><td>Cumprir a compra</td><td>Execução do contrato (art. 7º, V); o pagamento é da loja</td></tr>
+      <tr><td>Exibir anúncios, medir desempenho, prevenir fraude, incluindo a personalização</td><td>Custear o app gratuito</td><td><strong>Legítimo interesse</strong> (art. 7º, IX e art. 10, I)</td></tr>
+      <tr><td>Backup do Android</td><td>Restaurar seus dados em outro aparelho</td><td>Seu pedido ao ligar o backup no aparelho (art. 7º, V); a cópia é tratada pelo Google</td></tr>
+      <tr><td>Responder a e-mails e pedidos</td><td>Atendimento</td><td>Execução do serviço e cumprimento de obrigação legal ou regulatória (art. 7º, V e II); exercício regular de direitos (art. 7º, VI)</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Resumo do teste de legítimo interesse nos anúncios</strong> (a versão completa fica registrada com o controlador):</p>
+  <ul>
+    <li><strong>Finalidade legítima:</strong> manter o app gratuito. O app não tem conta nem outra receita além de anúncios e da compra opcional.</li>
+    <li><strong>Necessidade:</strong> os anúncios usam os dados técnicos que o SDK do Google coleta (IP, ID de publicidade, interações, diagnósticos). O app <strong>não</strong> envia ao AdMob carros, abastecimentos, localização, nem dados sensíveis.</li>
+    <li><strong>Expectativa e impacto:</strong> o app é gratuito e mostra anúncios, algo esperado por quem o usa. Não há cadastro, e o app é voltado a adultos motoristas. O impacto principal é a exibição de anúncios mais ou menos relevantes.</li>
+    <li><strong>Salvaguardas:</strong> você pode recusar a personalização (item 5): o ID de publicidade pode ser redefinido ou excluído e, no iPhone, a personalização só ocorre se você permitir. Também é possível remover os anúncios pela compra. Os dados enviados ao Google ficam sujeitos à política dele.</li>
+  </ul>
+  <p>Não vendemos dados pessoais.</p>
 
-  <h2>7. Idade</h2>
+  <h2>7. Backup automático do Android</h2>
+  <p>O backup automático do Android (Google) está ligado no app. Se você usa o backup do Google no aparelho, <strong>uma cópia do banco do app (carros, abastecimentos, favoritos e a cidade) pode ser guardada pelo Google</strong> na sua conta, para ser restaurada ao trocar de aparelho. Nós não temos acesso a essa cópia. Quem a trata é o Google, conforme a política dele.</p>
+  <ul>
+    <li>Para desligar: nas configurações do aparelho, em Google &gt; Backup (o caminho varia conforme o aparelho).</li>
+    <li>Para apagar a cópia: pela conta Google, nas opções de backup do aparelho.</li>
+    <li>No iPhone, o backup do aparelho (iCloud ou computador), se você o usar, também inclui os dados do app.</li>
+  </ul>
+
+  <h2>8. Transferência internacional de dados</h2>
+  <p>Alguns destinatários tratam dados fora do Brasil, em especial nos Estados Unidos, porque os serviços deles funcionam em servidores no exterior:</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Destinatário</th><th>O que recebe</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td>Google (AdMob e serviço de endereços do Android)</td><td>IP, ID de publicidade, dados dos anúncios; posição para achar a cidade</td><td>Anúncios; achar a cidade</td></tr>
+      <tr><td>Google (backup do Android)</td><td>cópia do banco do app, se você ligou o backup</td><td>Restaurar os dados</td></tr>
+      <tr><td>Apple (serviço de endereços do iPhone, App Store)</td><td>posição para achar a cidade; dados da compra</td><td>Achar a cidade; compras</td></tr>
+      <tr><td>GitHub (site com os preços)</td><td>IP e arquivo baixado</td><td>Entregar os preços</td></tr>
+      <tr><td>Google Play e App Store</td><td>dados da compra</td><td>Compras</td></tr>
+    </tbody>
+  </table></div>
+  <p>Esses envios partem do seu aparelho para essas empresas. A base é o art. 33 da LGPD: essas empresas oferecem garantias de proteção por meio de cláusulas e mecanismos próprios, indicados nas políticas delas (art. 33, II), e, nas compras, a necessidade da execução do contrato (art. 33, IX). Não enviamos dados pessoais seus a nenhum servidor nosso.</p>
+
+  <h2>9. Por quanto tempo guardamos</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Dado</th><th>Retenção</th></tr></thead>
+    <tbody>
+      <tr><td>Carros, abastecimentos, favoritos, cidade e preferências</td><td>No seu aparelho, até você apagar ou desinstalar o app. Não temos cópia.</td></tr>
+      <tr><td>Cópia no backup do Google</td><td>Conforme as regras do Google, até você apagar o backup ou desligar a função. Apagar os dados no app não apaga uma cópia de backup já feita.</td></tr>
+      <tr><td>Preços e postos baixados</td><td>No aparelho, só como cópia para uso offline; são substituídos a cada atualização.</td></tr>
+      <tr><td>Dados dos anúncios (IP, ID de publicidade, interações)</td><td>Tratados e guardados pelo Google conforme a política dele. Não os recebemos.</td></tr>
+      <tr><td>Posição</td><td>Só na memória do app, enquanto calcula as distâncias; não é guardada.</td></tr>
+      <tr><td>E-mails de suporte e pedidos de titulares</td><td>Pelo tempo necessário para responder e por até 12 meses depois, para comprovar o atendimento; depois, apagamos.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>10. Idade</h2>
   <p>O app é destinado a motoristas adultos e não coleta intencionalmente dados de crianças e adolescentes.</p>
 
-  <h2>8. Seus direitos</h2>
-  <p>
-    Você tem os direitos previstos no art. 18 da LGPD, como confirmação, acesso, correção e eliminação de dados. Como os
-    dados do app ficam apenas no seu aparelho, você pode consultá-los, corrigi-los e apagá-los a qualquer momento no
-    próprio app. Pedidos relativos aos dados de anúncios devem ser feitos também ao Google, pelas ferramentas indicadas
-    na política dele. Para qualquer dúvida sobre esta política, fale conosco pelo contato abaixo.
-  </p>
+  <h2>11. Seus direitos (art. 18 da LGPD)</h2>
+  <p>Você pode pedir, a qualquer momento e sem custo (art. 18, §5º):</p>
+  <ol>
+    <li>confirmação de que tratamos dados seus;</li>
+    <li>acesso aos dados;</li>
+    <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+    <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei;</li>
+    <li>portabilidade, nos termos da regulamentação da ANPD;</li>
+    <li>eliminação de dados tratados com consentimento;</li>
+    <li>informação sobre com quem compartilhamos dados (item 4);</li>
+    <li>informação sobre a possibilidade de não consentir e suas consequências;</li>
+    <li>revogação do consentimento, quando ele for a base;</li>
+    <li><strong>oposição</strong> ao tratamento feito com base em legítimo interesse, se você entender que a lei está sendo descumprida (art. 18, §2º), como a personalização de anúncios (item 5).</li>
+  </ol>
+  <p><strong>Como exercer:</strong> escreva para <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>. Respondemos a pedidos de confirmação e acesso em até 15 dias (art. 19, II). Podemos pedir informação mínima para confirmar quem você é.</p>
+  <p><strong>O que esperar:</strong> como os dados do app ficam no seu aparelho e não temos servidor, você os consulta, corrige e apaga diretamente no app, e nós só temos o que você nos enviar por e-mail. Quando o pedido envolver dados que não temos (anúncios, backup, serviço de endereços), indicamos quem é o responsável (Google, Apple ou GitHub) e como falar com ele (art. 18, §4º).</p>
+  <p><strong>Reclamação:</strong> você pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd/pt-br">https://www.gov.br/anpd/pt-br</a> (art. 18, §1º), e a órgãos de defesa do consumidor (art. 18, §8º).</p>
 
-  <h2>9. Alterações</h2>
-  <p>
-    Esta política pode ser atualizada, por exemplo, se o app ganhar novos recursos. A data da última atualização fica no
-    topo desta página.
-  </p>
+  <h2>12. Segurança</h2>
+  <p>Como os dados ficam no seu aparelho, a segurança depende também de você: use bloqueio de tela e mantenha o sistema atualizado. Se ocorrer incidente que envolva dados pessoais sob nossa responsabilidade, comunicaremos você e a ANPD nos termos da lei.</p>
 
-  <h2>10. Contato</h2>
+  <h2>13. Alterações</h2>
+  <p>Esta política pode ser atualizada, por exemplo, se o app ganhar novos recursos. A data da última atualização fica no topo desta página.</p>
+
+  <h2>14. Contato</h2>
   <p>Dúvidas, pedidos ou sugestões: <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
 </main>
 </body>
