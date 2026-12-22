@@ -110,7 +110,7 @@ const juntar = (cs: Celula[]) =>
 /* ---------- Farmácias participantes (planilha) ---------- */
 
 export interface ListaFarmacias {
-  /** Data da lista (AAAA-MM-DD), da linha "Data : DD/MM/AAAA". */
+  /** Data da lista (AAAA-MM-DD), da linha "Data : DD/MM/AAAA" ou "Data da Extração: DD/MM/AAAA". */
   data: string | null;
   porUf: Record<string, Farmacia[]>;
 }
@@ -121,7 +121,8 @@ export function lerPlanilhaFarmacias(linhas: unknown[][]): ListaFarmacias {
   let inicio = -1;
   for (let i = 0; i < linhas.length && inicio < 0; i++) {
     const primeira = String(linhas[i]?.[0] ?? '').trim();
-    const m = /Data\s*:\s*(\d{2})\/(\d{2})\/(\d{4})/i.exec(primeira);
+    // Aceita "Data : DD/MM/AAAA" (formato antigo) e "Data da Extração: DD/MM/AAAA" (desde 12/2026).
+    const m = /Data(?:\s+da\s+Extra\S+)?\s*:\s*(\d{2})\/(\d{2})\/(\d{4})/i.exec(primeira);
     if (m) data = `${m[3]}-${m[2]}-${m[1]}`;
     if (normalizar(primeira) === 'CNPJ') inicio = i + 1;
   }
