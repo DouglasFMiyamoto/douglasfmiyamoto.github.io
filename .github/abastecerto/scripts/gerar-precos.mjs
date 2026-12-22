@@ -8,6 +8,8 @@
  * Se a semana do índice já for a mais recente, não faz nada (pode rodar todo dia). Se a semana
  * mais recente publicada tiver mais de 16 dias, falha: a tarefa fica vermelha e o GitHub avisa por
  * e-mail (em 10/2026 a ANP mudou o nome dos arquivos e os preços ficaram parados sem ninguém ver).
+ * Falha temporária da ANP (timeout, erro de rede, HTTP 5xx/429) não grava nada e sai com o código 75:
+ * a Action avisa e só fica vermelha na 2ª execução seguida (ver .github/falha-temporaria.mjs).
  */
 import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
@@ -16,6 +18,7 @@ import path from 'node:path';
 
 import { read, utils } from 'xlsx';
 
+import { ehTemporaria, erroHttp, executar, statusTemporario } from '../../falha-temporaria.mjs';
 import { juntarSemanaAnterior, lerLpc } from '../src/core/lpc.ts';
 
 // Desde 24/11/2026 a página "últimas semanas pesquisadas" da ANP responde 404; os arquivos ficam num
@@ -32,28 +35,30 @@ const DIAS_MAXIMOS = 16;
 // falha com ETIMEDOUT em internalConnectMultiple (aconteceu de 20 a 22/11/2026). Espera até 10 s.
 net.setDefaultAutoSelectFamilyAttemptTimeout(10_000);
 
-const { atual, anterior } = await acharSemanas();
-const { semana } = atual;
+await executar(async () => {
+  const { atual, anterior } = await acharSemanas();
+  const { semana } = atual;
 
-const idade = (Date.now() - Date.parse(semana.fim)) / 86_400_000;
-if (idade > DIAS_MAXIMOS) throw new Error(`A semana mais recente publicada termina em ${semana.fim} (${Math.round(idade)} dias): a ANP mudou o formato?`);
+  const idade = (Date.now() - Date.parse(semana.fim)) / 86_400_000;
+  if (idade > DIAS_MAXIMOS) throw new Error(`A semana mais recente publicada termina em ${semana.fim} (${Math.round(idade)} dias): a ANP mudou o formato?`);
 
-const arquivoIndice = path.join(saida, 'indice.json');
-const jaFeita = fs.existsSync(arquivoIndice) && JSON.parse(fs.readFileSync(arquivoIndice, 'utf8')).semana?.fim === semana.fim;
-// Sem process.exit: no Windows, sair com o fetch ainda aberto derruba o Node (assert do libuv).
-if (jaFeita) console.log(`Semana ${semana.inicio} a ${semana.fim} já processada.`);
-else await processar();
+  const arquivoIndice = path.join(saida, 'indice.json');
+  const jaFeita = fs.existsSync(arquivoIndice) && JSON.parse(fs.readFileSync(arquivoIndice, 'utf8')).semana?.fim === semana.fim;
+  // Sem process.exit: no Windows, sair com o fetch ainda aberto derruba o Node (assert do libuv).
+  if (jaFeita) console.log(`Semana ${semana.inicio} a ${semana.fim} já processada.`);
+  else await processar(atual, anterior, arquivoIndice);
+});
 
-/** fetch com até 4 tentativas (espera 15 s, 45 s e 90 s entre elas): o gov.br às vezes não responde. */
+/** fetch com até 4 tentativas (espera 30 s, 90 s e 180 s entre elas): o gov.br às vezes não responde. */
 async function buscar(url, cabecalhos = {}) {
-  const esperas = [15, 45, 90];
+  const esperas = [30, 90, 180];
   for (let i = 0; ; i++) {
     try {
       const resposta = await fetch(url, { headers: { ...UA, ...cabecalhos }, signal: AbortSignal.timeout(120_000) });
-      if (resposta.status < 500 || i >= esperas.length) return resposta;
+      if (!statusTemporario(resposta.status) || i >= esperas.length) return resposta;
       console.warn(`Tentativa ${i + 1}: resposta ${resposta.status} de ${url}`);
     } catch (e) {
-      if (i >= esperas.length) throw e;
+      if (i >= esperas.length || !ehTemporaria(e)) throw e;
       console.warn(`Tentativa ${i + 1} falhou (${e.cause?.code ?? e.message}): ${url}`);
     }
     await new Promise((pronto) => setTimeout(pronto, esperas[i] * 1000));
@@ -88,7 +93,7 @@ async function acharSemanas() {
       // A ANP responde 403 a HEAD; um GET de 1 byte (206) basta para saber se o arquivo existe.
       const resposta = await buscar(candidata.url, { Range: 'bytes=0-0' });
       if (resposta.status === 404) continue;
-      if (!resposta.ok) throw new Error(`Sondagem falhou (${resposta.status}): ${candidata.url}`);
+      if (!resposta.ok) throw erroHttp(resposta.status, `Sondagem falhou: ${candidata.url}`);
       return { atual: candidata, anterior: urlDaSemana(new Date(inicio.getTime() - 7 * 86_400_000), base) };
     }
   }
@@ -97,13 +102,14 @@ async function acharSemanas() {
 
 async function baixar(url, s) {
   const resposta = await buscar(url);
-  if (!resposta.ok) throw new Error(`Download falhou (${resposta.status}): ${url}`);
+  if (!resposta.ok) throw erroHttp(resposta.status, `Download falhou: ${url}`);
   const planilha = read(Buffer.from(await resposta.arrayBuffer()), { type: 'buffer' });
   const linhas = utils.sheet_to_json(planilha.Sheets[planilha.SheetNames[0]], { header: 1, defval: '' });
   return lerLpc(linhas, s);
 }
 
-async function processar() {
+async function processar(atual, anterior, arquivoIndice) {
+  const { semana } = atual;
   const porEstado = await baixar(atual.url, semana);
   const ufs = Object.keys(porEstado).sort();
   if (ufs.length < 20) throw new Error(`Só ${ufs.length} estados no arquivo: algo mudou, mantendo a semana anterior.`);
@@ -112,6 +118,8 @@ async function processar() {
     try {
       juntarSemanaAnterior(porEstado, await baixar(anterior.url, anterior.semana));
     } catch (e) {
+      // Falha temporária da ANP: não publica a semana nova sem a variação (amanhã não seria refeita).
+      if (ehTemporaria(e)) throw e;
       console.warn(`Semana anterior (${anterior.semana.fim}) não lida, sem variação nesta semana: ${e.message}`);
     }
   }

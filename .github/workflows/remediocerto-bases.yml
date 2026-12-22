@@ -18,7 +18,7 @@ concurrency:
 jobs:
   bases:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,8 +28,10 @@ jobs:
         working-directory: .github/remediocerto
         run: npm install --no-audit --no-fund
       - name: Gerar as bases
+        id: bases
         working-directory: .github/remediocerto
-        run: node --no-warnings scripts/gerar-bases.mjs ../../remediocerto/dados
+        # Falha temporária do gov.br/Anvisa (código 75): não grava nada e segue verde; ver o passo de registro abaixo.
+        run: bash ../executar-temporaria.sh node --no-warnings scripts/gerar-bases.mjs ../../remediocerto/dados
       - name: Publicar se mudou
         run: |
           git add remediocerto/dados
@@ -42,3 +44,9 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Registrar falha temporária da fonte
+        # Falha temporária (timeout, erro de rede, HTTP 5xx/429): execução verde com aviso; só fica vermelha
+        # na 2ª seguida. O contador fica em .github/remediocerto/falhas-seguidas.txt (commit só quando muda).
+        env:
+          RESULTADO: ${{ steps.bases.outputs.resultado || 'ok' }}
+        run: node .github/registrar-falha.mjs .github/remediocerto/falhas-seguidas.txt "$RESULTADO" --commitar

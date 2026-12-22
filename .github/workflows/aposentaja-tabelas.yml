@@ -3,6 +3,8 @@
 # .github/aposentaja/dados/manual.json. O JSON só é regravado se o conteúdo mudou e passa pelo mesmo
 # validador do app antes de publicar: se for inválido, esta Action fica vermelha e o arquivo bom
 # anterior continua no ar. Quando falta o teto, o mínimo do ano ou a tábua, abre uma issue.
+# Instabilidade do Banco Central (timeout, HTTP 5xx/429, 304) não grava nada e a execução fica verde com
+# aviso; só vira vermelha na 2ª execução seguida. A issue de falha é fechada sozinha quando volta a dar certo.
 # Repositório público: sem custo.
 name: AposentaJá - tabelas oficiais
 
@@ -29,8 +31,10 @@ jobs:
         with:
           node-version: 24
       - name: Gerar e validar as tabelas
+        id: gerar
         working-directory: .github/aposentaja
-        run: node --no-warnings scripts/gerar-tabelas.mjs ../../aposentaja/dados/v1
+        # Falha temporária do Banco Central (código 75): não grava nada e segue verde; ver o passo de registro abaixo.
+        run: bash ../executar-temporaria.sh node --no-warnings scripts/gerar-tabelas.mjs ../../aposentaja/dados/v1
       - name: Publicar se mudou
         run: |
           git add aposentaja/dados
@@ -43,13 +47,22 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Registrar falha temporária da fonte
+        # Falha temporária: execução verde com aviso; só fica vermelha na 2ª seguida. O contador fica em
+        # .github/aposentaja/falhas-seguidas.txt (commit só quando muda).
+        env:
+          RESULTADO: ${{ steps.gerar.outputs.resultado || 'ok' }}
+        run: node .github/registrar-falha.mjs .github/aposentaja/falhas-seguidas.txt "$RESULTADO" --commitar
       - name: Abrir issues das tarefas manuais
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           arquivo=.github/aposentaja/pendencias.json
-          [ -f "$arquivo" ] || exit 0
+          if [ ! -f "$arquivo" ]; then
+            echo "::notice::Sem pendencias.json (falha temporária na geração): checagem das tarefas manuais pulada hoje."
+            exit 0
+          fi
           gh issue list --state all --limit 200 --json title > issues.json
           jq -r '.[].titulo' "$arquivo" | while IFS= read -r titulo; do
             existe=$(jq --arg t "$titulo" '[.[] | select(.title == $t)] | length' issues.json)
@@ -63,7 +76,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           arquivo=.github/aposentaja/pendencias.json
-          [ -f "$arquivo" ] || exit 0
+          if [ ! -f "$arquivo" ]; then
+            echo "::notice::Sem pendencias.json (falha temporária na geração): checagem do prazo das tarefas manuais pulada hoje."
+            exit 0
+          fi
           if jq -e 'any(.[]; .vermelho)' "$arquivo" > /dev/null; then
             echo "::error::Há tarefa manual vencida (teto, mínimo ou tábua): veja as issues."
             exit 1
@@ -80,3 +96,12 @@ jobs:
           if [ "$existe" = "0" ]; then
             gh issue create --title "$titulo" --body "A Action aposentaja-tabelas falhou: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . Causas comuns: Banco Central (SGS) fora do ar, valor antigo revisado pelo SGS (o validador recusa histórico alterado) ou tarefa manual vencida. Procedimento em apps-portfolio/apps/aposentaja/docs/tabelas-incidente.md."
           fi
+      - name: Fechar a issue de falha quando a geração voltou a dar certo
+        if: ${{ success() && steps.gerar.outputs.resultado != 'temporaria' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="AposentaJá: geração das tabelas falhou"
+          gh issue list --state open --json number,title | jq -r --arg t "$titulo" '.[] | select(.title == $t) | .number' | while IFS= read -r numero; do
+            gh issue close "$numero" --comment "Resolvido: a geração das tabelas deu certo em $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID ."
+          done

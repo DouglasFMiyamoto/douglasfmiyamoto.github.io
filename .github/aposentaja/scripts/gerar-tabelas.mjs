@@ -13,13 +13,16 @@
  * O arquivo só é regravado se o conteúdo mudou (publicadoEm e conferidoEm das séries do SGS só
  * mudam junto com o conteúdo). O resultado passa pelo mesmo validador do app, contra o arquivo
  * publicado antes: se o histórico mudar ou algo sair do plausível, o script falha e nada é publicado.
+ * Falha temporária do SGS (rede, timeout, HTTP 5xx/429, 304 persistente) não grava nada e sai com o
+ * código 75: a Action avisa e só fica vermelha na 2ª execução seguida (ver .github/falha-temporaria.mjs).
  * Pendências manuais vão para pendencias.json (a Action abre a issue e, vencido o prazo, fica vermelha).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { pendenciasManuais } from './pendencias.mjs';
-import { paraMapa } from './sgs.mjs';
+import { CODIGO_TEMPORARIA, ehTemporaria } from '../../falha-temporaria.mjs';
+import { baixarSerie } from './sgs.mjs';
 import { validarTexto } from './validar.ts';
 
 const aqui = import.meta.dirname;
@@ -32,27 +35,17 @@ const manual = JSON.parse(fs.readFileSync(path.join(aqui, '..', 'dados', 'manual
 const destino = path.join(pastaSaida, 'tabelas.json');
 const anterior = fs.existsSync(destino) ? JSON.parse(fs.readFileSync(destino, 'utf8')) : null;
 
-async function serie(n) {
-  let erro;
-  for (let tentativa = 1; tentativa <= 3; tentativa++) {
-    try {
-      const r = await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados?formato=json&dataInicial=01/07/1994`, {
-        headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const mapa = paraMapa(await r.json());
-      if (Object.keys(mapa).length < 300) throw new Error('série curta demais');
-      return mapa;
-    } catch (e) {
-      erro = e;
-      await new Promise((r) => setTimeout(r, 3000 * tentativa));
-    }
-  }
-  throw new Error(`SGS ${n}: ${erro.message}`);
+// As três séries em paralelo. Se alguma falhar, problema real (formato, HTTP 4xx) vale mais que a
+// falha temporária: o script falha na hora. Só temporária: nada é gravado, sai com 75 e a Action avisa.
+const baixadas = await Promise.allSettled([baixarSerie(1619), baixarSerie(188), baixarSerie(190)]);
+const falhas = baixadas.filter((r) => r.status === 'rejected').map((r) => r.reason);
+const real = falhas.find((e) => !ehTemporaria(e));
+if (real) throw real;
+if (falhas.length) {
+  console.warn(`Falha temporária do Banco Central; tabelas anteriores mantidas: ${falhas.map((e) => e.message).join('; ')}`);
+  process.exit(CODIGO_TEMPORARIA);
 }
-
-const [minimoSgs, inpc, igpdi] = await Promise.all([serie(1619), serie(188), serie(190)]);
+const [minimoSgs, inpc, igpdi] = baixadas.map((r) => r.value);
 
 /** Degraus do mínimo: o SGS comprimido (só quando o valor muda); entrada manual do mesmo mês vence. */
 const degraus = [];
