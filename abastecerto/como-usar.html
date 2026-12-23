@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AbasteCerto · Como usar o app</title>
+<meta name="description" content="Manual do usuário do AbasteCerto: como escolher o combustível que compensa, registrar abastecimentos, usar as calculadoras de cidade, estrada ou misto, ver os postos da sua cidade e entender de onde vêm os números.">
+<link rel="canonical" href="https://douglasfmiyamoto.github.io/abastecerto/como-usar.html">
+<style>
+  :root {
+    --bg: #f6f6f5;
+    --card: #ffffff;
+    --text: #1f1f1e;
+    --sub: #5c5c59;
+    --border: #e2e2df;
+    --accent: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615;
+      --card: #20201f;
+      --text: #ededeb;
+      --sub: #a9a9a5;
+      --border: #33332f;
+      --accent: #fdba74;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.02rem; margin: 24px 0 6px; scroll-margin-top: 16px; }
+  .sub { color: var(--sub); margin: 0 0 24px; }
+  .topo { margin: 0 0 20px; font-size: 0.95rem; }
+  .topo a + a { margin-left: 16px; }
+  .resumo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .indice { margin: 0 0 8px; }
+  .indice h2 { margin-top: 0; }
+  .indice ol { margin: 0; padding-left: 1.4rem; columns: 2 220px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  li { margin: 6px 0; }
+  .tabela { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  figure { margin: 16px 0; }
+  figure img { display: block; width: 100%; max-width: 390px; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+  figcaption { color: var(--sub); font-size: 0.88rem; margin-top: 6px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="topo"><a href="./">&larr; AbasteCerto</a><a href="privacidade.html">Política de privacidade</a></p>
+  <h1>Como usar o AbasteCerto</h1>
+  <p class="sub">Versão 2.1 · Atualizado em 23 de dezembro de 2026</p>
+
+  <nav class="resumo indice" aria-label="Índice">
+    <h2>Neste manual</h2>
+    <ol>
+      <li><a href="#antes-de-tudo">Antes de tudo</a></li>
+      <li><a href="#como-o-app-e-organizado">Como o app é organizado</a></li>
+      <li><a href="#primeiros-passos">Primeiros passos</a></li>
+      <li><a href="#qual-compensa">Qual compensa?</a></li>
+      <li><a href="#registrar-um-abastecimento">Registrar um abastecimento</a></li>
+      <li><a href="#calculadoras">Calculadoras</a></li>
+      <li><a href="#postos">Postos</a></li>
+      <li><a href="#veiculo-e-consumo">Veículo e consumo</a></li>
+      <li><a href="#sem-internet">Sem internet</a></li>
+      <li><a href="#remover-anuncios-e-restaurar-a-compra">Remover anúncios e restaurar a compra</a></li>
+      <li><a href="#privacidade">Privacidade</a></li>
+      <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ol>
+  </nav>
+
+<h2 id="antes-de-tudo">Antes de tudo</h2>
+<p>O AbasteCerto ajuda você a decidir qual combustível compensa, a ver os preços dos postos da sua cidade e a acompanhar o que você gasta com o veículo.</p>
+<p>Três avisos importantes:</p>
+<ul><li><strong>Use o app com o veículo parado, em local seguro.</strong> Não segure nem mexa no celular enquanto dirige: o Código de Trânsito Brasileiro proíbe e trata como infração gravíssima segurar ou manusear o celular ao dirigir. Se precisar de uma rota, configure-a antes de sair, com o veículo parado.</li><li><strong>O AbasteCerto é independente e não é oficial.</strong> Ele não tem vínculo, patrocínio ou aval da ANP, do Inmetro ou de qualquer órgão do governo. Usamos dados públicos divulgados por esses órgãos. Os cálculos e a forma de mostrar são nossos.</li><li><strong>Os números são estimativas.</strong> Os preços vêm de uma pesquisa semanal da ANP, chegam com atraso e podem ter mudado. Antes de abastecer, confira o preço na bomba. Não prometemos economia.</li></ul>
+<p>Os valores usados nos exemplos deste manual são inventados, só para mostrar como o app funciona. Marcas, nomes e bandeiras citados pertencem aos seus titulares, e o AbasteCerto não tem vínculo com eles.</p>
+<h2 id="como-o-app-e-organizado">Como o app é organizado</h2>
+<p>Embaixo da tela ficam quatro abas:</p>
+<div class="tabela"><table><thead><tr><th>Aba</th><th>Para que serve</th></tr></thead><tbody><tr><td>Abastecer</td><td>Mostra qual combustível compensa, os 3 postos de menor preço entre os pesquisados, o botão de registrar e as calculadoras.</td></tr><tr><td>Postos</td><td>Lista os postos da sua cidade, com preço, filtros e rota.</td></tr><tr><td>Veículo</td><td>Mostra o consumo do seu veículo, o gasto do mês e o histórico de abastecimentos.</td></tr><tr><td>Mais</td><td>Cidade, fontes e método, privacidade, remover anúncios, suporte e este manual (Como usar).</td></tr></tbody></table></div>
+<h2 id="primeiros-passos">Primeiros passos</h2>
+<p>Na primeira vez que você abre o app, são dois passos.</p>
+<p><strong>Passo 1: o que o app faz.</strong> Você vê um exemplo com valores inventados e toca em <strong>Começar</strong>.</p>
+<p><strong>Passo 2: a sua cidade.</strong> Você tem duas opções:</p>
+<ul><li><strong>Usar minha localização.</strong> O app descobre a sua cidade. Ele só usa a localização com o app aberto e guarda apenas o nome da cidade, não a sua posição. Para achar a cidade, o serviço de mapas do seu aparelho (Google ou Apple) pode receber a sua posição.</li><li><strong>Escolher a cidade.</strong> Você escolhe o estado e procura o nome da cidade.</li></ul>
+<p>Se você não quiser dar a localização, tudo bem: escolha a cidade na lista. O app funciona do mesmo jeito, só não mostra a distância até os postos.</p>
+<p>Para trocar de cidade depois, toque no nome da cidade no alto das telas Abastecer ou Postos, ou use <strong>Mais &gt; Cidade</strong>.</p>
+<h3 id="cadastrar-o-veiculo-opcional">Cadastrar o veículo (opcional)</h3>
+<p>Você pode usar o app sem cadastrar nada. Nesse caso, ele usa um "compacto flex de referência". Para a conta ficar mais próxima do seu caso, cadastre o seu veículo:</p>
+<ol><li>Toque em <strong>Veículo</strong> (ou no cartão "Personalize para o seu veículo", na tela Abastecer) e depois em <strong>Cadastrar meu veículo</strong>.</li><li><strong>Passo 1 de 2, o veículo.</strong> Escolha o tipo (carro, picape ou SUV, van ou utilitário, caminhão), dê um nome e diga se é flex. Se não for flex, escolha o combustível. Toque em <strong>Continuar</strong>.</li><li><strong>Passo 2 de 2, consumo e tanque.</strong><ul><li><strong>Consumo.</strong> Se você sabe quantos km o veículo faz por litro, toque em <strong>Sei o consumo</strong> e preencha <strong>Cidade</strong> e <strong>Estrada</strong>, como no painel ou no manual do veículo. Se não sabe, toque em <strong>Não sei</strong> e escolha a categoria mais parecida com o seu veículo. O app usa um valor de referência dessa categoria.</li><li><strong>Onde você mais roda?</strong> Escolha <strong>Mais na cidade</strong>, <strong>Mais na estrada</strong> ou <strong>Misto</strong>. Misto considera 55% do consumo de cidade e 45% do de estrada.</li><li><strong>Capacidade do tanque</strong> (opcional). Serve para calcular quanto custa encher o tanque. Se tiver mais de um tanque, some os dois.</li></ul></li><li>Toque em <strong>Salvar</strong>.</li></ol>
+<p>Você pode cadastrar mais de um veículo. Para trocar entre eles ou editar, toque no nome do veículo no alto da aba Veículo.</p>
+<h2 id="qual-compensa">Qual compensa?</h2>
+<p>Na aba <strong>Abastecer</strong>, o bloco escuro no alto responde à pergunta "Qual compensa?". Ele compara os combustíveis do seu veículo pelo <strong>custo por km</strong>, que é o preço do litro dividido pelos km que o veículo faz com um litro.</p>
+<figure><img src="como-usar/qual-compensa.webp" width="390" height="548" alt="Bloco escuro da tela Abastecer: o título &quot;Etanol compensa mais&quot;, o preço do litro e o custo por km da gasolina e do etanol, o texto pequeno com a origem dos preços e do consumo, e o botão Como calculamos." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<h3 id="como-ler-o-resultado">Como ler o resultado</h3>
+<ul><li><strong>O título</strong> diz qual combustível compensa mais. Embaixo vem a diferença, sempre com "cerca de" e "(estimativa)". Exemplo, com valores inventados: "Etanol compensa mais. Cerca de R$ 2,99 a menos a cada 100 km que a gasolina (estimativa)".</li><li><strong>Cada coluna</strong> mostra o preço do litro e o custo por km daquele combustível. O que compensa mais fica marcado com texto e ícone, não só com cor.</li><li><strong>Letras e cores.</strong> G é gasolina, G+ é gasolina aditivada, E é etanol, D é diesel e GNV é gás natural.</li><li><strong>O texto pequeno</strong> diz de onde vieram os preços e o consumo. Por exemplo: "Estimativa com a média de [cidade] (pesquisa da ANP) e um consumo de referência".</li><li><strong>Veículo e consumo.</strong> O quadrinho no alto do bloco diz de onde vem o consumo usado na conta (veja a seção "Veículo e consumo").</li></ul>
+<h3 id="digite-o-preco-da-bomba">Digite o preço da bomba</h3>
+<p>Por padrão, o app usa a <strong>média da cidade</strong> na pesquisa da ANP. Mas o preço do posto onde você está pode ser outro. Toque no preço de um combustível (o lápis ao lado), digite o preço da bomba e o resultado muda na hora. Assim a conta fica mais próxima do posto em que você está. Faça isso com o veículo parado.</p>
+<h3 id="praticamente-empatados">Praticamente empatados</h3>
+<p>Quando a diferença entre os dois é menor que R$ 0,50 a cada 100 km, o app mostra <strong>Praticamente empatados</strong>. A diferença estimada é pequena e pode se inverter com o preço da bomba ou com o consumo real do seu veículo. Confira o preço da bomba antes de decidir.</p>
+<h3 id="como-calculamos">Como calculamos</h3>
+<p>Toque em <strong>Como calculamos</strong> no bloco escuro para ver as contas. A folha mostra:</p>
+<ul><li>a conta de cada combustível: preço do litro dividido por km por litro;</li><li>de onde veio o consumo de cada combustível (medido, estimado, informado por você ou de referência);</li><li>de onde vieram os preços (média da cidade ou o que você digitou).</li></ul>
+<p>Ela termina com este aviso: é uma estimativa, não uma promessa de economia. A média da cidade não é o preço da bomba, e o consumo real muda com trânsito, carga e velocidade.</p>
+<h3 id="se-o-seu-veiculo-nao-e-flex">Se o seu veículo não é flex</h3>
+<p>Se o seu veículo usa um só combustível (por exemplo, diesel), o bloco mostra "Quanto custa?" e o custo a cada 100 km com o preço e o consumo desse combustível.</p>
+<h2 id="registrar-um-abastecimento">Registrar um abastecimento</h2>
+<p>Registrar é rápido e serve para o app calcular o consumo real do seu veículo e o quanto você gasta. Faça com o veículo parado.</p>
+<figure><img src="como-usar/registrar.webp" width="390" height="690" alt="Tela Registrar abastecimento: veículo e posto escolhidos, combustível, valor pago, preço do litro, o botão para usar o preço pesquisado pela ANP, a pergunta se completou o tanque e o campo do km do painel." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<ol><li>Toque em <strong>Registrar abastecimento</strong> (na aba Abastecer ou na aba Veículo).</li><li>Se o veículo for flex, escolha o <strong>combustível</strong>. Se você digitou o preço na tela Abastecer, ele já vem preenchido.</li><li>Preencha o <strong>Valor pago</strong>, em reais, e o <strong>Preço do litro</strong>. Os litros são calculados pelo app.</li><li>Responda <strong>Você completou o tanque?</strong>. Esta pergunta é obrigatória: o app não marca nenhuma resposta por você.</li><li>Preencha o <strong>Km do painel</strong>. Ele é opcional: se você não souber agora, pode informar depois.</li><li>Toque em <strong>Salvar</strong>. Se faltar o km, o botão se chama <strong>Salvar e completar depois</strong>.</li></ol>
+<p>O botão fica cinza enquanto falta algo, e logo embaixo ele diz o que falta. Por exemplo: "Falta: responder se completou o tanque".</p>
+<h3 id="escolher-o-posto-e-usar-o-preco-pesquisado">Escolher o posto e usar o preço pesquisado</h3>
+<p>Na parte de cima aparece o posto do abastecimento. Se você permitiu a localização, o app sugere o posto mais próximo. Toque em <strong>trocar</strong> para escolher outro, ou em <strong>Sem posto</strong>.</p>
+<p>Quando o posto tem preço pesquisado, aparece o botão <strong>Usar R$ x,xx (pesquisa da ANP de dd/mm)</strong>. Toque nele para preencher o preço do litro. Lembre: é o preço da pesquisa, com data. Confira na bomba.</p>
+<h3 id="completou-o-tanque-e-por-que-isso-importa">"Completou o tanque?" e por que isso importa</h3>
+<p>O app calcula a média de consumo medindo quantos km você rodou entre um tanque cheio e o próximo. Por isso:</p>
+<ul><li><strong>Sim, completei</strong>: você encheu até o bico desligar. Esse abastecimento serve como marco para medir o consumo.</li><li><strong>Não, foi parcial</strong>: você colocou só um valor (por exemplo, R$ 100). Ele é guardado e entra na conta, mas não serve como marco.</li></ul>
+<p>Para o app medir o consumo, complete o tanque e anote o km do painel sempre que abastecer. Com dois tanques medidos, a média medida passa a valer no “Qual compensa?”.</p>
+<h3 id="para-completar">Para completar</h3>
+<p>Quando você salva sem o km, o abastecimento aparece num bloco chamado <strong>Para completar</strong>, nas abas Abastecer e Veículo. Toque nele, informe o km do painel e salve. Só então esse abastecimento entra na média.</p>
+<h3 id="ver-editar-e-excluir">Ver, editar e excluir</h3>
+<ul><li>O histórico fica na aba <strong>Veículo</strong>, agrupado por mês. Toque em um abastecimento para <strong>editar</strong>. Nesta tela você pode mudar a data, o preço, os litros, o total, o km e a resposta sobre o tanque. Preencha dois entre preço, litros e total pago: o terceiro o app calcula.</li><li>Para <strong>excluir</strong>, abra o abastecimento e toque em <strong>Excluir abastecimento</strong>. O app pergunta se você tem certeza. A exclusão muda a média de consumo e não pode ser desfeita.</li><li>Para excluir um <strong>veículo</strong>, abra a edição dele (Veículo &gt; nome do veículo &gt; Editar) e toque em <strong>Excluir veículo</strong>. Os abastecimentos dele também são apagados deste aparelho.</li></ul>
+<p>Depois de salvar, aparece um aviso rápido. Quando o app consegue medir, ele mostra a média daquele tanque.</p>
+<h2 id="calculadoras">Calculadoras</h2>
+<p>Na aba <strong>Abastecer</strong>, mais abaixo, ficam as <strong>Calculadoras</strong>. Escolha uma das três:</p>
+<figure><img src="como-usar/calculadoras.webp" width="390" height="556" alt="Calculadoras da tela Abastecer, com Quanto rende aberta: combustível, a pergunta Onde você vai rodar? com os botões Cidade, Estrada e Misto, o valor digitado, o resultado em litros e km rodados e a nota sobre o consumo usado." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<h3 id="escolha-cidade-estrada-ou-misto">Escolha cidade, estrada ou misto</h3>
+<p>Em <strong>Quanto rende</strong> e <strong>Viagem</strong>, no cartão da calculadora, aparece a pergunta <strong>Onde você vai rodar?</strong>, com três botões: <strong>Cidade</strong>, <strong>Estrada</strong> e <strong>Misto</strong>.</p>
+<ul><li>O app usa o consumo do veículo para o tipo de trajeto que você escolheu. É o consumo que você informou no cadastro. Se você não informou, é o consumo de referência da categoria do veículo.</li><li>A escolha começa no que você marcou em "Onde você mais roda?" no cadastro do veículo (sem veículo cadastrado, começa em <strong>Misto</strong>). Você pode mudar na hora, sem alterar o cadastro. A sua escolha vale para aquele veículo enquanto o app estiver aberto e volta ao padrão quando você troca de veículo.</li><li>Embaixo do resultado, uma nota diz de onde veio o consumo e o trajeto. Por exemplo: "Usa o consumo informado por você · estrada" ou "Usa o consumo de referência da categoria do veículo · cidade". Sem veículo cadastrado, a nota diz "consumo de referência (compacto flex)".</li><li><strong>Misto</strong> usa 55% do consumo de cidade e 45% do de estrada. Essa é a ponderação que o app adota.</li><li>Nestas duas calculadoras, o consumo medido nos seus abastecimentos <strong>não</strong> é usado. É o consumo do cadastro (ou de referência) para o trajeto escolhido.</li><li>No bloco "Qual compensa?", é diferente: o app continua usando o consumo da aba Veículo, que é o medido quando você já tem abastecimentos suficientes.</li></ul>
+<p>Se o seu veículo é flex, escolha também o combustível da calculadora (gasolina ou etanol). Ele começa no que compensa mais.</p>
+<h3 id="quanto-rende">Quanto rende</h3>
+<p>Responde: "Com este valor, quantos litros eu coloco e quantos km ando?".</p>
+<ol><li>Escolha onde você vai rodar (Cidade, Estrada ou Misto).</li><li>Digite em <strong>Quanto vai colocar</strong> o valor em reais.</li><li>O app mostra os litros e "cerca de" tantos km rodados.</li></ol>
+<h3 id="encher-o-tanque">Encher o tanque</h3>
+<p>Responde: "Quanto vou gastar para encher?". Esta calculadora precisa da <strong>capacidade do tanque</strong> no cadastro do veículo. Se ela não estiver lá, o app avisa.</p>
+<ol><li>Escolha <strong>a partir de quanto</strong> o tanque está: <strong>Na reserva</strong> (o app considera 10% do tanque), <strong>1/4</strong>, <strong>Metade</strong> ou <strong>3/4</strong>.</li><li>O app mostra o custo e "cerca de" tantos litros.</li></ol>
+<p>Esta calculadora usa o preço do combustível e o tamanho do tanque. Por isso, ela não tem a escolha de cidade, estrada ou misto.</p>
+<h3 id="viagem">Viagem</h3>
+<p>Responde: "Quanto de combustível vai custar esta viagem?".</p>
+<ol><li>Escolha onde você vai rodar (Cidade, Estrada ou Misto).</li><li>Digite a <strong>Distância</strong>, em km.</li><li>Escolha <strong>Só ida</strong> ou <strong>Ida e volta</strong>.</li><li>O app mostra o custo, os km e "cerca de" tantos litros. Se for mais que o tanque, ele diz quantos tanques cheios.</li></ol>
+<p>O cálculo é só do combustível, <strong>sem pedágio</strong>. O consumo muda com trânsito, carga e velocidade, então o resultado é uma estimativa.</p>
+<h2 id="postos">Postos</h2>
+<p>A aba <strong>Postos</strong> lista os postos da sua cidade com os preços da pesquisa da ANP.</p>
+<figure><img src="como-usar/postos.webp" width="390" height="440" alt="Aba Postos: botões de combustível e filtros, ordem por menor preço, mais perto ou nome, a média da cidade e o primeiro posto da lista com preço, data da pesquisa e selo de menor preço entre os pesquisados." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<h3 id="escolher-o-combustivel-e-filtrar">Escolher o combustível e filtrar</h3>
+<ul><li>Toque no botão do combustível (por exemplo, "Gasolina") ou em <strong>Filtros</strong> para abrir a folha de filtros.</li><li>Em <strong>Combustível</strong>, escolha qual preço você quer ver.</li><li>Em <strong>Mostrar só</strong>, marque o que quiser: <strong>Com preço</strong>, <strong>Preço recente (até 7 dias)</strong> e <strong>Favoritos</strong>.</li><li>O botão no fim diz quantos postos sobram. Toque nele para voltar à lista. <strong>Limpar filtros</strong> tira tudo.</li></ul>
+<h3 id="ordenar">Ordenar</h3>
+<p>Logo abaixo ficam três botões de ordem:</p>
+<ul><li><strong>Menor preço</strong>: do mais barato para o mais caro. É a ordem inicial.</li><li><strong>Mais perto</strong>: do mais perto para o mais longe. Só funciona se você permitiu a localização. Sem ela, o botão fica desligado e o app oferece <strong>Permitir localização</strong>.</li><li><strong>Nome</strong>: em ordem alfabética.</li></ul>
+<h3 id="media-da-cidade-e-preco-da-bomba">Média da cidade e preço da bomba</h3>
+<p>No alto da lista, o app mostra a <strong>média da cidade</strong>: a média simples dos postos que a ANP pesquisou na semana naquela cidade, com o menor e o maior preço. Se a cidade não teve pesquisa, mostra a média do estado e avisa.</p>
+<p><strong>A média da cidade não é o preço de nenhum posto.</strong> Em cada posto, o app mostra quanto ele está acima ou abaixo da média. O preço que vale é o da bomba.</p>
+<h3 id="selos-de-data-da-pesquisa">Selos de data da pesquisa</h3>
+<p>Cada preço mostra a data em que a ANP pesquisou:</p>
+<div class="tabela"><table><thead><tr><th>Selo</th><th>O que significa</th></tr></thead><tbody><tr><td>Pesquisa de dd/mm · há N dias</td><td>A pesquisa tem até 7 dias.</td></tr><tr><td>Pesquisa de dd/mm · mais de 7 dias</td><td>A pesquisa é mais antiga. O preço pode ter mudado.</td></tr><tr><td>Pesquisa antiga · confirme na bomba</td><td>A pesquisa é muito antiga. Confira o preço no posto.</td></tr></tbody></table></div>
+<p>O selo tem texto e ícone, não só cor.</p>
+<p>O selo "Menor entre os pesquisados" marca o posto de menor preço entre os que a ANP pesquisou. Pode existir um posto mais barato que a ANP não pesquisou.</p>
+<h3 id="situacao-do-posto">Situação do posto</h3>
+<p>Alguns postos mostram o aviso "Verifique a situação no cadastro da ANP". Isso vem de uma anotação no cadastro da ANP. O aviso não prova que o posto está fechado, e a situação pode já ter mudado. Esses postos vão para o fim da lista e ficam fora do "menor preço". Confirme com o posto antes de ir.</p>
+<h3 id="detalhe-do-posto-rota-e-favoritos">Detalhe do posto, rota e favoritos</h3>
+<p>Toque em um posto para abrir o detalhe: preço, data da pesquisa, diferença para a média, outros combustíveis e endereço.</p>
+<ul><li><strong>Ir até o posto</strong> abre a rota no aplicativo de mapas do seu celular (Google Maps, Waze ou outro). O app lembra qual você escolheu. Para mudar, toque em <strong>Trocar aplicativo de mapa</strong>. Também há um botão de rota direto na lista. Abra e configure a rota com o veículo parado, antes de sair.</li><li>O <strong>coração</strong> no alto adiciona o posto aos <strong>favoritos</strong>. Depois você pode filtrar só os favoritos.</li><li>O botão de <strong>compartilhar</strong> envia o preço do posto por mensagem.</li><li><strong>O que é a bandeira.</strong> Bandeira é a distribuidora que fornece o combustível, conforme o cadastro da ANP. Ela pode estar desatualizada. "Bandeira branca" quer dizer que o posto não tem contrato de exclusividade com uma distribuidora. Os nomes das bandeiras pertencem aos seus titulares, e o AbasteCerto não tem vínculo com eles.</li></ul>
+<p>Se aparecer a mensagem "A ANP não pesquisou este posto na última semana", o posto não tem preço pesquisado. Confira os preços na bomba.</p>
+<h2 id="veiculo-e-consumo">Veículo e consumo</h2>
+<p>A aba <strong>Veículo</strong> mostra dois números e o histórico.</p>
+<figure><img src="como-usar/veiculo.webp" width="390" height="520" alt="Aba Veículo: consumo usado no “Qual compensa?” de cada combustível com a etiqueta de origem, o link Como chegamos a esse número, o gasto do mês e o botão Registrar abastecimento." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<h3 id="consumo-usado-no-qual-compensa">Consumo usado no “Qual compensa?”</h3>
+<p>É o consumo, em km por litro, que o app usa no bloco “Qual compensa?” da tela Abastecer. As calculadoras usam o consumo do cadastro (veja a seção “Calculadoras”). Ao lado do número, uma etiqueta diz de onde ele vem:</p>
+<div class="tabela"><table><thead><tr><th>Etiqueta</th><th>O que significa</th></tr></thead><tbody><tr><td>Medido</td><td>O app mediu com os seus abastecimentos de tanque cheio a tanque cheio. Vale no “Qual compensa?” a partir de 2 tanques medidos.</td></tr><tr><td>Estimado</td><td>Para quem não completa o tanque: o app estima com os seus abastecimentos, a partir de 3 abastecimentos e 500 km com o mesmo combustível. A estimativa melhora a cada registro.</td></tr><tr><td>Informado por você</td><td>É o consumo que você digitou no cadastro do veículo.</td></tr><tr><td>De referência</td><td>Você não informou o consumo. O app usa o valor de referência da categoria do veículo: para carros flex, a mediana da categoria na tabela do Programa Brasileiro de Etiquetagem Veicular (PBE Veicular), do Inmetro; para diesel, valores típicos aproximados, que não vêm de fabricantes.</td></tr></tbody></table></div>
+<p>No “Qual compensa?”, o app usa nesta ordem: o <strong>medido</strong>, o <strong>informado por você</strong>, o <strong>estimado</strong> e, por último, o <strong>de referência</strong>. A tela sempre diz qual foi usado. As calculadoras (Quanto rende e Viagem) usam o consumo do cadastro, no trajeto que você escolher; o medido não entra nelas.</p>
+<p>Toque em <strong>Como chegamos a esse número</strong> para ver a conta de cada combustível.</p>
+<h3 id="gasto-do-mes">Gasto do mês</h3>
+<p>Mostra quanto você gastou no mês atual, quantos litros e quantos abastecimentos. Abaixo vem o histórico, mês a mês, com o total de cada mês.</p>
+<h2 id="sem-internet">Sem internet</h2>
+<p>Se o celular estiver sem internet, o app continua abrindo com os dados que já baixou. Ele mostra um aviso amarelo, como: "Sem internet. Mostrando a pesquisa de 13 a 19/12, baixada em 23/12. Os preços podem ter mudado."</p>
+<figure><img src="como-usar/sem-internet.webp" width="390" height="225" alt="Aviso amarelo no alto da tela Abastecer dizendo que está sem internet, qual pesquisa da ANP está sendo mostrada e o botão Tentar de novo." loading="lazy"><figcaption>Imagem com dados de demonstração</figcaption></figure>
+<ul><li>Os seus veículos e abastecimentos continuam aí, porque ficam no aparelho.</li><li>Os preços mostrados são os da última pesquisa baixada. Confira na bomba.</li><li>Quando a internet voltar, toque em <strong>Tentar de novo</strong> no aviso.</li><li>Algumas funções, como achar a cidade pela localização e baixar dados de uma cidade nova, podem precisar de internet.</li></ul>
+<h2 id="remover-anuncios-e-restaurar-a-compra">Remover anúncios e restaurar a compra</h2>
+<p>O AbasteCerto é gratuito e tem anúncios, marcados com a palavra <strong>Publicidade</strong>. Em alguns momentos, também aparece o cartão <strong>Da nossa loja</strong>: são ofertas de produtos da loja do próprio desenvolvedor do app, vendidos no Mercado Livre ou na Shopee. Ao tocar, você sai do app e abre a página do produto no site ou no aplicativo da loja. O AbasteCerto não recebe comissão de afiliado por essas ofertas. A compra é feita na página do Mercado Livre ou da Shopee, que cuida do pagamento, da entrega e da troca, conforme os termos dela. Na compra, vale o preço e as condições da página do produto. Confira-os antes de comprar.</p>
+<p>Para tirar os anúncios, vá em <strong>Mais &gt; Remover anúncios</strong> e faça a compra única pela sua loja de aplicativos (Google Play ou App Store). O pagamento é feito pela loja, e o app não recebe dados do seu cartão.</p>
+<p>Se você já comprou e trocou de celular ou reinstalou o app, na mesma tela toque em <strong>Restaurar compras</strong>. Use a mesma conta da loja (Google ou Apple) da compra.</p>
+<p>Se você não vê o item "Remover anúncios" no menu Mais, é porque a opção não está disponível no seu aparelho no momento.</p>
+<h2 id="privacidade">Privacidade</h2>
+<p>Em resumo, sem substituir a política de privacidade completa:</p>
+<ul><li>Os seus <strong>veículos e abastecimentos ficam só neste aparelho</strong>. O app não tem servidor próprio e não pede cadastro.</li><li>No Android, se o backup automático do Google estiver ligado, o Google também pode guardar uma cópia desses dados. No iPhone, o backup do aparelho (iCloud ou computador), se você o usar, também inclui os dados do app. Você pode desligar o backup nas configurações do aparelho.</li><li>A <strong>localização</strong> é usada só com o app aberto, para achar a sua cidade e medir a distância até os postos. O app guarda apenas o nome da cidade. O serviço de mapas do aparelho (Google ou Apple) pode receber a posição para identificar a cidade.</li><li>Os <strong>anúncios</strong> são do Google e usam o endereço IP e o identificador de publicidade do aparelho. Os seus veículos, abastecimentos e a sua localização não são repassados ao anunciante pelo app. Você pode recusar a personalização dos anúncios: veja como na política de privacidade.</li><li><strong>Não vendemos dados.</strong></li><li>Você pode retirar a permissão de localização quando quiser, nas configurações do aparelho.</li></ul>
+<p>Leia a política completa: <a href="https://douglasfmiyamoto.github.io/abastecerto/privacidade.html">Política de privacidade</a></p>
+<p>No app, veja também <strong>Mais &gt; Privacidade e dados</strong> e <strong>Mais &gt; Fontes e método</strong>.</p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+<p><strong>Por que o preço do posto é diferente na bomba?</strong><br>
+Os preços do app vêm da pesquisa semanal da ANP, feita por amostra de postos. Eles chegam ao app com 6 a 12 dias de atraso, e o posto pode ter mudado o preço depois. A média da cidade também não é o preço de nenhum posto. Confira sempre na bomba.</p>
+<p><strong>De quando são os preços?</strong><br>
+Cada preço mostra a data da pesquisa ("Pesquisa de 18/12"). A lista também diz o período da semana pesquisada e quando os dados foram baixados.</p>
+<p><strong>Por que a média do meu carro não aparece?</strong><br>
+Para medir o consumo, o app precisa que você registre os abastecimentos com o <strong>km do painel</strong> e que <strong>complete o tanque</strong> (resposta "Sim, completei"). A média medida vale a partir de 2 tanques medidos. Enquanto isso, o app usa o consumo que você informou ou o de referência. Se você não completa o tanque, o app tenta estimar a partir de 3 abastecimentos e 500 km. Abastecimentos sem o km ficam em "Para completar": informe o km para eles entrarem.</p>
+<p><strong>Por que não aparece o posto que eu conheço?</strong><br>
+A ANP pesquisa uma amostra de postos por semana, e o cadastro de revendedores também pode ter diferenças. Se o posto não aparece, ou aparece sem preço, confira na bomba.</p>
+<p><strong>Por que não aparecem postos na minha cidade?</strong><br>
+A pesquisa da ANP não cobre todos os municípios. Toque em <strong>Tentar de novo</strong>, ou escolha outra cidade. Se a sua cidade não teve pesquisa na semana, o app mostra os postos do cadastro da ANP e a média do estado.</p>
+<p><strong>O app diz que etanol compensa, mas o meu carro parece gastar mais.</strong><br>
+A conta usa o consumo do veículo, que muda com trânsito, carga, velocidade e manutenção. Se o seu veículo ainda usa consumo de referência, cadastre o consumo que você conhece e registre abastecimentos com tanque cheio para o app medir o seu. Se o resultado for "Praticamente empatados", a diferença é pequena. É sempre uma estimativa.</p>
+<p><strong>Posso usar o app sem cadastrar o veículo?</strong><br>
+Pode. O app usa um compacto flex de referência. Para uma conta mais próxima do seu caso, cadastre o veículo.</p>
+<p><strong>Preciso permitir a localização?</strong><br>
+Não. Sem ela, você escolhe a cidade na lista. Só não aparece a distância até os postos nem a ordem "Mais perto".</p>
+<p><strong>O app é do governo ou da ANP?</strong><br>
+Não. É um app independente e não oficial, sem vínculo, patrocínio ou aval da ANP, do Inmetro ou de qualquer órgão do governo. Ele usa dados públicos divulgados por esses órgãos. Os cálculos e a forma de mostrar são do AbasteCerto.</p>
+<p><strong>Perdi meus dados ao trocar de celular. E agora?</strong><br>
+Os dados ficam no aparelho. No Android, se o backup do Google estava ligado, a cópia pode ser restaurada ao configurar o celular novo. No iPhone, o mesmo vale para o backup do aparelho, se você o usava. Não temos acesso a esses dados e não conseguimos recuperá-los.</p>
+<h2 id="contato">Contato</h2>
+<p>Dúvidas, erros, correções ou pedidos sobre os seus dados: escreva para <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
+<p>Para ajudar, informe o modelo do celular, a cidade e o que aconteceu. Não envie senhas nem dados que você não queira compartilhar.</p>
+<p>Se você é responsável por um posto e viu uma informação errada, escreva também. Lembre que a fonte dos dados é a ANP.</p>
+
+  <p class="topo" style="margin-top:40px"><a href="./">&larr; Voltar ao AbasteCerto</a><a href="privacidade.html">Política de privacidade</a></p>
+</main>
+</body>
+</html>
