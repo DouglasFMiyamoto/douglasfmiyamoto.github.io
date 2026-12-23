@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AbasteCerto: combustível mais barato</title>
-<meta name="description" content="App gratuito: gasolina, etanol ou diesel, o que compensa para o seu veículo e os postos mais baratos da sua cidade, com os preços da pesquisa da ANP.">
+<title>AbasteCerto: combustível</title>
+<meta name="description" content="App gratuito e independente: qual combustível compensa para o seu veículo (estimativa) e os preços dos postos da sua cidade, da pesquisa semanal da ANP.">
 <style>
   :root {
     --bg: #f6f6f5;
@@ -47,18 +47,21 @@
 <body>
 <main>
   <h1>AbasteCerto · Suporte</h1>
-  <p class="sub">Gasolina, etanol ou diesel: o que compensa para o seu veículo, e os postos mais baratos da sua cidade</p>
+  <p class="sub">Gasolina, etanol ou diesel: o que compensa para o seu veículo e os preços dos postos da sua cidade</p>
 
   <div class="baixar">
     <a class="botao" href="https://play.google.com/store/apps/details?id=io.github.douglasfmiyamoto.abastecerto">Baixar no Google Play</a>
     <a class="botao" href="https://apps.apple.com/app/id6827166125">Baixar na App Store</a>
   </div>
 
-  <p><a href="postos/">Preço da gasolina, etanol e diesel por cidade: veja os postos mais baratos da semana ›</a></p>
+  <p><a href="como-usar.html">Como usar o app: passo a passo das telas ›</a></p>
+
+  <p><a href="postos/">Preço da gasolina, etanol e diesel por cidade: veja os preços pesquisados na semana ›</a></p>
 
   <div class="resumo">
-    <strong>App independente:</strong> o AbasteCerto não representa a ANP, o Inmetro nem nenhum órgão do governo. Os
-    preços mostrados são os da pesquisa semanal da ANP, com a data da coleta, e podem ter mudado: confirme na bomba.
+    <strong>App independente e não oficial:</strong> sem vínculo, patrocínio ou aval da ANP, do Inmetro ou de qualquer
+    órgão do governo. Os preços são os da pesquisa semanal da ANP, com a data da pesquisa, e podem ter mudado: confirme
+    na bomba. Use o app com o veículo parado.
   </div>
 
   <div class="resumo">
@@ -72,46 +75,51 @@
   <h3>Como o app decide entre gasolina e etanol?</h3>
   <p>
     Pelo custo por quilômetro do seu carro: o preço do litro dividido pelo consumo (km/l) com cada combustível. Compensa
-    o que sai mais barato por km. A conhecida regra dos 70% é só uma média: muitos carros rendem mais (ou menos) com
-    etanol, e o ponto de equilíbrio muda. O app mostra até quanto o etanol compensa para o seu carro.
+    o que sai mais barato por km, e o resultado é uma estimativa. A regra dos 70% é uma média geral e pode não valer
+    para o seu veículo. O app mostra até quanto o etanol compensa para o seu carro. Quando a diferença é menor que
+    R$ 0,50 a cada 100 km, ele mostra “Praticamente empatados”.
   </p>
 
   <h3>Não sei o consumo do meu carro. E agora?</h3>
   <p>
     Escolha a categoria do carro no cadastro: o app usa a mediana dos carros flex daquela categoria na tabela do
     Programa Brasileiro de Etiquetagem Veicular (Inmetro) 2026. Depois, registre os abastecimentos completando o tanque:
-    a partir de duas medições, o app passa a usar o consumo real do seu carro.
+    a partir de duas medições, o app passa a usar o consumo real do seu carro. Para diesel, os valores são típicos e
+    aproximados, não de fabricantes. As calculadoras Quanto rende e Viagem usam o consumo do cadastro (ou o de
+    referência), não o medido.
   </p>
 
   <h3>Como o consumo real é calculado?</h3>
   <p>
     De um tanque cheio até o próximo: quilômetros rodados (diferença do odômetro) divididos pelos litros colocados no
-    intervalo. Trechos em que você misturou combustíveis não entram na conta.
+    intervalo. Trechos em que você misturou combustíveis não entram na conta. O consumo medido vale no “Qual compensa?” e na aba
+    Veículo.
   </p>
 
   <h3>De onde vêm os preços dos postos?</h3>
   <p>
-    Do Levantamento de Preços de Combustíveis da <a href="https://www.gov.br/anp/pt-br">ANP</a>, publicado toda semana
-    com preços coletados em postos de cerca de 400 municípios. Cada preço aparece com a data da coleta e um selo: recente
-    (até 7 dias), atenção à data (8 a 14 dias) ou antigo (mais de 14 dias).
+    Do Levantamento de Preços de Combustíveis da <a href="https://www.gov.br/anp/pt-br">ANP</a>, publicado toda semana.
+    A pesquisa da ANP não cobre todos os municípios e pode não incluir a sua. Cada preço aparece com a data da
+    pesquisa: “Pesquisa de dd/mm · há N dias” (até 7 dias), “Pesquisa de dd/mm · mais de 7 dias” (8 a 14 dias) ou
+    “Pesquisa antiga · confirme na bomba” (mais de 14 dias).
   </p>
 
   <h3>Por que alguns postos aparecem sem preço?</h3>
   <p>
-    A ANP pesquisa uma amostra de postos a cada semana. Os demais aparecem pelo cadastro oficial de revendedores da ANP,
+    A ANP pesquisa uma amostra de postos a cada semana. Os demais aparecem pelo cadastro de revendedores da ANP,
     com endereço, bandeira e produtos, mas sem preço. Na tela Abastecer, você pode digitar os preços que vê na bomba.
   </p>
 
   <h3>Minha cidade não tem pesquisa da ANP</h3>
   <p>
-    O app mostra os postos do cadastro oficial da cidade e a média do estado. A comparação entre gasolina e etanol
+    O app mostra os postos do cadastro de revendedores da ANP na cidade e a média do estado. A comparação entre gasolina e etanol
     funciona em qualquer lugar, com os preços que você digita.
   </p>
 
-  <h3>Um posto aparece com pendência ou interdição</h3>
+  <h3>Um posto aparece com “Verifique a situação no cadastro da ANP”</h3>
   <p>
-    A informação vem do cadastro de revendedores da ANP e pode indicar interdição ou pendência no sistema de
-    fiscalização. Confirme se o posto está funcionando antes de ir.
+    É uma anotação do cadastro da ANP. Ela pode estar desatualizada e não prova que o posto esteja fechado. Confirme com
+    o posto antes de ir.
   </p>
 
   <h3>Comprei “Remover anúncios” e troquei de celular</h3>
@@ -120,9 +128,36 @@
     feita.
   </p>
 
+  <h3>O que são Cidade, Estrada e Misto nas calculadoras?</h3>
+  <p>
+    Você escolhe onde vai rodar, e a conta usa o consumo do seu veículo nesse trajeto. Veja em
+    <a href="como-usar.html#escolha-cidade-estrada-ou-misto">Como usar</a>.
+  </p>
+
+  <h3>Por que o app diz “Praticamente empatados”?</h3>
+  <p>
+    Porque a diferença estimada entre os combustíveis é pequena e pode se inverter com o preço da bomba ou com o consumo
+    real. Veja em <a href="como-usar.html#praticamente-empatados">Como usar</a>.
+  </p>
+
+  <h3>Como registrar um abastecimento sem saber o km?</h3>
+  <p>
+    Salve sem o km. O abastecimento aparece em “Para completar”, e você informa o km do painel depois. Veja em
+    <a href="como-usar.html#para-completar">Como usar</a>.
+  </p>
+
+  <h3>O app funciona sem internet?</h3>
+  <p>
+    Abre com os dados que já baixou e avisa que os preços podem ter mudado. Algumas funções, como achar a cidade pela
+    localização, precisam de internet. Veja em <a href="como-usar.html#sem-internet">Como usar</a>.
+  </p>
+
+
   <h2>Privacidade</h2>
   <p>
-    O app não pede cadastro, guarda carros e abastecimentos só no aparelho e usa a localização apenas com o app aberto.
+    O app não pede cadastro, guarda veículos e abastecimentos neste aparelho (e no backup do celular, se você o usar) e
+    usa a localização apenas com o app aberto. Os anúncios do Google usam dados como o endereço IP e o identificador de
+    publicidade do aparelho.
     Leia a <a href="privacidade.html">Política de Privacidade</a>.
     Quer um passo a passo das telas? Veja <a href="como-usar.html">Como usar o app</a>.
   </p>
