@@ -1,4 +1,4 @@
-import type { Combustivel, PerfilUso, Selo } from './calculo';
+import type { Combustivel, PerfilUso } from './calculo';
 
 /* Textos mostrados nas telas para os valores do motor. */
 
@@ -8,16 +8,6 @@ export const NOME_COMBUSTIVEL: Record<Combustivel, string> = {
   gasolina_aditivada: 'Gasolina aditivada',
   diesel_s10: 'Diesel S10',
   diesel_s500: 'Diesel S500',
-  gnv: 'GNV',
-};
-
-/** Nome curto, para chips e frases ("abasteça com etanol"). */
-export const NOME_CURTO: Record<Combustivel, string> = {
-  gasolina: 'gasolina',
-  etanol: 'etanol',
-  gasolina_aditivada: 'aditivada',
-  diesel_s10: 'diesel S10',
-  diesel_s500: 'diesel S500',
   gnv: 'GNV',
 };
 
@@ -32,12 +22,6 @@ export const AVISO_S500 =
 export const COMBUSTIVEIS_POSTOS: Combustivel[] = ['gasolina', 'etanol', 'gasolina_aditivada', 'diesel_s10', 'diesel_s500', 'gnv'];
 
 export const NOME_PERFIL: Record<PerfilUso, string> = { cidade: 'Mais na cidade', estrada: 'Mais na estrada', misto: 'Misto' };
-
-export const TEXTO_SELO: Record<Selo, string> = {
-  recente: 'Preço oficial recente',
-  atencao: 'Atenção à data',
-  antigo: 'Preço antigo, confirme',
-};
 
 /** "MOGI GUACU" → "Mogi Guacu" (a ANP grava em maiúsculas e sem acento). */
 export function nomeProprio(texto: string): string {

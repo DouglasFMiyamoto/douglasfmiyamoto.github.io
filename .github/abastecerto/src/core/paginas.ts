@@ -3,7 +3,7 @@ import type { ArquivoEstado, Media, PostoPesquisado } from './lpc.ts';
 import { COMBUSTIVEIS_POSTOS, NOME_COMBUSTIVEL, nomeBandeira, nomeProprio, porcento, precoLitro, unidade } from './rotulos.ts';
 
 /*
- * Páginas do site com os preços de cada cidade pesquisada pela ANP ("posto mais barato em ..."), para
+ * Páginas do site com os preços de cada cidade pesquisada pela ANP ("menores preços pesquisados em ..."), para
  * quem procura no Google. Geradas toda semana pelo script scripts/gerar-paginas.mjs, sem data de
  * geração no HTML: se a semana não mudou, o arquivo sai igual e o robô não publica nada.
  * Extensões .ts nos imports: o Node roda este arquivo direto, sem compilar.
@@ -92,7 +92,7 @@ export function textoEtanol(emLocal: string, medias: Partial<Record<Combustivel,
   return (
     `${maiuscula(emLocal)}, o etanol custa em média ${porcento(r)} do preço da gasolina: ${regra}. Mas a regra é só uma média: o ` +
     'rendimento do etanol muda de carro para carro, e o ponto em que ele deixa de compensar também. O ' +
-    'AbasteCerto faz a conta com o consumo do seu carro.'
+    'AbasteCerto faz a conta com o consumo do seu veículo.'
   );
 }
 
@@ -161,7 +161,7 @@ export function paginaCidade(arquivo: ArquivoEstado, municipio: string, nomes: N
         `<li><span class="preco">${preco(c, x.valor)}</span> <strong>${esc(nomeProprio(x.posto.nome))}</strong><br>` +
         `<span class="sub">${esc(nomeProprio(x.posto.endereco))}${x.posto.bairro.trim() ? ` · ${esc(nomeProprio(x.posto.bairro))}` : ''} · ${esc(nomeBandeira(x.posto.bandeira))} · pesquisado em ${dia(x.data)}</span></li>`,
     );
-    return `<h2>${NOME_COMBUSTIVEL[c]} mais ${c.startsWith('gasolina') ? 'barata' : 'barato'} ${esc(emCidade(cidade))}</h2><ol class="postos">${itens.join('')}</ol>`;
+    return `<h2>${NOME_COMBUSTIVEL[c]}: menores preços pesquisados ${esc(emCidade(cidade))}</h2><ol class="postos">${itens.join('')}</ol>`;
   });
 
   const vizinhas = Object.keys(arquivo.medias.municipios)
@@ -172,7 +172,7 @@ export function paginaCidade(arquivo: ArquivoEstado, municipio: string, nomes: N
 
   const corpo = `<h1>Preço da gasolina, etanol e diesel ${esc(emCidade(cidade))} - ${uf}</h1>
 <p class="sub">Pesquisa da ANP de ${periodo(semana)} · ${postos.length} ${postos.length === 1 ? 'posto pesquisado' : 'postos pesquisados'}</p>
-${chamada(`No app: gasolina ou etanol para o <strong>seu</strong> carro, quanto você economiza no tanque cheio em cada posto, custo da viagem e média de consumo. Grátis para Android e iPhone.`)}
+${chamada(`No app: gasolina ou etanol para o <strong>seu</strong> veículo, com cálculo para cidade, estrada ou misto, quanto cada posto está acima ou abaixo da média, custo da viagem e média de consumo. Grátis para Android e iPhone.`)}
 <h2>Médias da semana ${esc(emCidade(cidade))}</h2>
 ${tabelaMedias(medias, arquivo.anterior?.municipios[municipio], arquivo.medias.estado)}
 <p class="sub">Em R$ por litro (GNV: por m³). "Semana": diferença para a média da semana anterior (só com pelo menos 3 postos pesquisados nas duas). "Estado": média ${esc(deUf(uf))}.</p>
@@ -182,8 +182,8 @@ ${chamada('Veja estes postos no mapa, com a distância até você e a rota pelo 
 ${vizinhas.length ? `<h2>Outras cidades ${esc(deUf(uf))}</h2><p class="cidades">${vizinhas.join(' ')}</p>` : ''}`;
 
   return layout({
-    titulo: `Preço da gasolina, etanol e diesel ${emCidade(cidade)} - ${uf}: postos mais baratos`,
-    descricao: `Postos mais baratos ${deCidade(cidade)} - ${uf} na pesquisa da ANP de ${periodo(semana)}${menores.length ? `: ${menores.join(', ')}` : ''}.`,
+    titulo: `Preço da gasolina, etanol e diesel ${emCidade(cidade)} - ${uf}: menores preços pesquisados`,
+    descricao: `Menores preços de combustíveis pesquisados pela ANP ${emCidade(cidade)} - ${uf} de ${periodo(semana)}${menores.length ? `: ${menores.join(', ')}` : ''}.`,
     caminho: urlCidade(uf, municipio),
     migalhas: [
       ['Brasil', BASE],
@@ -210,7 +210,7 @@ export function paginaEstado(arquivo: ArquivoEstado, nomes: NomesIbge): string {
   const etanol = textoEtanol(emUf(uf), arquivo.medias.estado);
   const corpo = `<h1>Preço dos combustíveis ${esc(emUf(uf))}</h1>
 <p class="sub">Pesquisa da ANP de ${periodo(semana)} · ${arquivo.postos.length} postos em ${cidades.length} ${cidades.length === 1 ? 'cidade' : 'cidades'}</p>
-${chamada('No AbasteCerto: os postos da sua cidade com o preço pesquisado, a distância até você e quanto você economiza no tanque cheio.')}
+${chamada('No AbasteCerto: os postos da sua cidade com o preço pesquisado, a distância até você e quanto cada posto está acima ou abaixo da média.')}
 <h2>Médias ${esc(deUf(uf))} na semana</h2>
 ${tabelaMedias(arquivo.medias.estado, arquivo.anterior?.estado)}
 <p class="sub">Em R$ por litro (GNV: por m³).</p>
@@ -219,7 +219,7 @@ ${etanol ? `<p>${esc(etanol)}</p>` : ''}
 <div class="tabela"><table><thead><tr><th>Cidade</th>${colunas.map((c) => `<th>${NOME_COMBUSTIVEL[c].replace(' comum', '')}</th>`).join('')}</tr></thead><tbody>${cidades.join('')}</tbody></table></div>`;
   return layout({
     titulo: `Preço da gasolina, etanol e diesel ${emUf(uf)} por cidade`,
-    descricao: `Média dos combustíveis ${emUf(uf)} e em cada cidade pesquisada pela ANP de ${periodo(semana)}, com os postos mais baratos.`,
+    descricao: `Média dos combustíveis ${emUf(uf)} e em cada cidade pesquisada pela ANP de ${periodo(semana)}, com os menores preços pesquisados.`,
     caminho: urlEstado(uf),
     migalhas: [
       ['Brasil', BASE],
@@ -243,11 +243,11 @@ export function paginaBrasil(arquivos: ArquivoEstado[]): string {
   const cidades = arquivos.reduce((s, a) => s + Object.keys(a.medias.municipios).length, 0);
   const corpo = `<h1>Preço dos combustíveis por estado e cidade</h1>
 <p class="sub">Pesquisa da ANP de ${periodo(semana)} · ${cidades} cidades</p>
-${chamada('Gasolina, etanol ou diesel: no AbasteCerto você vê o que compensa para o seu veículo e os postos mais baratos da sua cidade.')}
+${chamada('Gasolina, etanol ou diesel: no AbasteCerto você vê o que compensa para o seu veículo, com cálculo para cidade, estrada ou misto.')}
 <div class="tabela"><table><thead><tr><th>Estado</th>${colunas.map((c) => `<th>${NOME_COMBUSTIVEL[c].replace(' comum', '')}</th>`).join('')}</tr></thead><tbody>${linhas.join('')}</tbody></table></div>`;
   return layout({
-    titulo: 'Preço da gasolina, etanol e diesel por cidade: postos mais baratos',
-    descricao: `Média dos combustíveis em cada estado e nas ${cidades} cidades da pesquisa semanal da ANP, com os postos mais baratos.`,
+    titulo: 'Preço da gasolina, etanol e diesel por cidade: menores preços pesquisados',
+    descricao: `Média dos combustíveis em cada estado e nas ${cidades} cidades da pesquisa semanal da ANP, com os menores preços pesquisados.`,
     caminho: BASE,
     migalhas: [['Brasil', null]],
     corpo,
