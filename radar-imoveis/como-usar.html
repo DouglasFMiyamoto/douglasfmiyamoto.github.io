@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Radar de Imóveis · Como usar o app</title>
+<meta name="description" content="Manual do usuário do Radar de Imóveis: como buscar e filtrar imóveis, salvar favoritos, criar alertas e entender a estimativa de custos, passo a passo.">
+<link rel="canonical" href="https://douglasfmiyamoto.github.io/radar-imoveis/como-usar.html">
+<link rel="stylesheet" href="../como-usar.css">
+<style>
+  :root { --accent: #4338ca; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #a5b4fc; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<main>
+  <p class="topo"><a href="./">Página do Radar de Imóveis</a><a href="privacidade.html">Política de privacidade</a></p>
+  <h1>Como usar o Radar de Imóveis</h1>
+  <p class="sub">Versão 1.1.0 do app · Atualizado em 27 de dezembro de 2026</p>
+  <p class="sub">Se a sua tela for diferente das imagens, atualize o app. Para voltar ao app, toque no botão de fechar no alto da tela (o X, no Android).</p>
+
+<h2 id="antes-de-tudo">Antes de tudo</h2>
+<div class="aviso">
+  <p><strong>App independente. Não é da Caixa. Dados do site público da Caixa.</strong></p>
+  <p>Este app é independente e não tem ligação com a Caixa Econômica Federal nem com órgão do governo. A lista vem do site público da Caixa e pode estar desatualizada ou incompleta. O app não é consultoria jurídica, imobiliária ou financeira: confira o edital e as condições no anúncio e na proposta no site da Caixa antes de propor.</p>
+  <p>O app não vende imóvel, não recebe proposta e não dá lance. A compra é feita nos canais indicados pela Caixa (em leilão e licitação, no site do leiloeiro do edital).</p>
+</div>
+<p>Os imóveis, preços e datas usados nos exemplos deste manual são inventados (“Cidade Exemplo”), só para mostrar como o app funciona.</p>
+
+  <nav class="resumo indice" id="indice" aria-label="Índice">
+    <h2>Neste manual</h2>
+    <ol>
+      <li><a href="#como-o-app-e-organizado">Como o app é organizado</a></li>
+      <li><a href="#primeiros-passos">Primeiros passos</a></li>
+      <li><a href="#buscar-imoveis">Buscar e filtrar imóveis</a></li>
+      <li><a href="#ver-um-imovel">Ver um imóvel</a></li>
+      <li><a href="#estimativa-de-custos">Estimativa de custos</a></li>
+      <li><a href="#favoritos">Favoritos e lembretes de leilão</a></li>
+      <li><a href="#alertas">Alertas e avisos</a></li>
+      <li><a href="#como-comprar">Como comprar</a></li>
+      <li><a href="#quando-algo-nao-carrega">Quando algo não carrega</a></li>
+      <li><a href="#remover-anuncios-e-restaurar-a-compra">Remover anúncios e restaurar a compra</a></li>
+      <li><a href="#privacidade">Privacidade</a></li>
+      <li>
+        <details>
+          <summary>Perguntas frequentes (12)</summary>
+          <ul>
+            <li><a href="#o-imovel-sumiu-da-lista">O imóvel sumiu da lista. O que aconteceu?</a></li>
+            <li><a href="#o-preco-e-o-valor-final">O preço da lista é o valor que vou pagar?</a></li>
+            <li><a href="#o-que-e-abaixo-da-avaliacao">O que quer dizer “% abaixo da avaliação da Caixa”?</a></li>
+            <li><a href="#nao-recebi-o-aviso">Criei um alerta e não recebi aviso. E agora?</a></li>
+            <li><a href="#posso-dar-lance-pelo-app">Posso dar lance ou fazer proposta pelo app?</a></li>
+            <li><a href="#a-estimativa-e-confiavel">A estimativa de custos é confiável?</a></li>
+            <li><a href="#a-lista-do-estado-nao-atualiza">A lista do meu estado não atualiza</a></li>
+            <li><a href="#as-fotos-nao-carregam">As fotos ou a página do imóvel não carregam</a></li>
+            <li><a href="#mais-de-um-estado">Posso acompanhar mais de um estado?</a></li>
+            <li><a href="#como-recebo-o-lembrete-do-leilao">Como recebo o lembrete do leilão?</a></li>
+            <li><a href="#comprei-e-os-anuncios-voltaram">Comprei “Remover anúncios” e os anúncios voltaram</a></li>
+            <li><a href="#troquei-de-celular">Troquei de celular. Perdi meus favoritos e alertas?</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="#contato">Contato</a></li>
+    </ol>
+  </nav>
+
+  <div id="conteudo" tabindex="-1">
+
+<h2 id="como-o-app-e-organizado">Como o app é organizado</h2>
+<p>Embaixo da tela ficam quatro abas:</p>
+<div class="tabela" tabindex="0" role="region" aria-label="As quatro abas do app"><table><thead><tr><th scope="col">Aba</th><th scope="col">Para que serve</th></tr></thead><tbody><tr><td>Buscar</td><td>Mostra os imóveis do estado que você escolheu, com busca por texto, filtros e ordem.</td></tr><tr><td>Alertas</td><td>Guarda as buscas que você quer acompanhar e mostra o que mudou nelas.</td></tr><tr><td>Favoritos</td><td>Reúne os imóveis que você salvou, com as suas anotações.</td></tr><tr><td>Mais</td><td>Este manual (“Como usar o app”), o guia “Como comprar um imóvel da Caixa”, fonte dos dados, política de privacidade, contato e remover anúncios.</td></tr></tbody></table></div>
+
+<h2 id="primeiros-passos">Primeiros passos</h2>
+<p>Na primeira abertura, o app mostra uma apresentação de dois passos. Você pode tocar em “Pular” a qualquer momento.</p>
+<ol>
+<li>Na tela “Imóveis à venda pela Caixa”, que explica o que o app mostra, toque em “Continuar”.</li>
+<li>Na tela “O que o app faz”, que resume Alertas, Favoritos e a estimativa do custo total, toque em “Escolher o estado”.</li>
+</ol>
+<p>Depois, escolha o seu estado (veja <a href="#escolher-o-estado">Escolher e trocar de estado</a>). O app não pede cadastro nem login.</p>
+<p>O app pede a permissão para notificações quando você cria um alerta ou salva, pela página do imóvel, um imóvel com data de leilão ou licitação (veja <a href="#alertas">Alertas e avisos</a> e <a href="#lembretes-de-leilao">Lembretes de leilão e licitação</a>).</p>
+
+<h2 id="buscar-imoveis">Buscar e filtrar imóveis</h2>
+<p>Na aba “Buscar” você escolhe o estado, procura por texto e filtra a lista. Abaixo do campo de busca ficam a data da lista, os filtros ativos, o contador de imóveis, os botões “Avisar” e “Ordenar” e os cartões dos imóveis.</p>
+<figure><img src="como-usar/buscar.webp" width="360" height="760" alt="Aba Buscar: o botão do estado SP, o campo de busca e o botão de filtros com o número 2. Abaixo, a linha com a data da lista, os filtros ativos Cidade Exemplo e Até R$ 300 mil, o contador 12 de 18 imóveis, os botões Avisar e Ordenar e o primeiro imóvel da lista, uma casa com preço 40% abaixo da avaliação." loading="lazy"><figcaption>Aba Buscar com 2 filtros ativos (o número no botão de filtros, à direita do campo de busca). Imagem com dados de demonstração.</figcaption></figure>
+<h3 id="escolher-o-estado">Escolher e trocar de estado</h3>
+<p>No alto da aba Buscar, o botão com a sigla do estado (por exemplo, “SP”) abre a lista de estados. Toque num estado para ver os imóveis dele. O campo “Nome ou sigla do estado” ajuda a achar.</p>
+<p>O estado que você escolhe passa a ser acompanhado.</p>
+<p><strong>Aviso no app:</strong> “O app tenta atualizar a lista destes estados todo dia. Use “Parar” para deixar de acompanhar.”</p>
+<p>Se você tocar em “Parar” sem querer, o aviso “Deixou de acompanhar” traz o botão “Desfazer”. A lista já baixada continua no aparelho.</p>
+<h3 id="buscar-e-ordenar">Buscar por texto e ordenar</h3>
+<ul>
+<li>O campo “Bairro, rua ou nº do imóvel” busca na lista do estado. Todas as palavras digitadas precisam aparecer.</li>
+<li>A linha abaixo dos campos diz de quando é a lista, por exemplo: “Lista da Caixa de 27/12/2026. App independente. Não é da Caixa.”</li>
+<li>“Ordenar” muda a ordem: “Maior diferença para a avaliação da Caixa” (a inicial), “Menor preço” e “Maior preço”.</li>
+<li><strong>Aviso no app:</strong> “Ordenado pela diferença para a avaliação da Caixa. Não indica melhor negócio.”</li>
+</ul>
+<h3 id="o-cartao-do-imovel">O cartão do imóvel</h3>
+<p>Cada cartão mostra o tipo, os quartos, a área, o bairro e a cidade, o “Preço na lista da Caixa” e a forma de venda. Também pode trazer:</p>
+<ul>
+<li>“Aceita financiamento”, conforme a lista;</li>
+<li>“Novo na lista (visto pelo app em 27/12)”: o app viu o imóvel pela primeira vez há pouco. Não quer dizer que a Caixa o anunciou agora;</li>
+<li>“Preço caiu desde R$ 106.193 (visto pelo app em 03/12)”: só mostra o que este app viu neste aparelho. Não é o histórico de preços da Caixa.</li>
+</ul>
+<p>O coração salva o imóvel nos favoritos. Tocar no cartão abre o imóvel.</p>
+<h3 id="o-que-o-desconto-significa">O que “% abaixo da avaliação da Caixa” significa</h3>
+<p>É a diferença entre o preço da lista e o valor de avaliação que a Caixa atribui ao imóvel. Por exemplo (exemplo inventado): preço de R$ 240.000 e avaliação de R$ 400.000 aparecem como “40% abaixo da avaliação da Caixa”.</p>
+<p><strong>A avaliação é da Caixa e não garante que dê para revender por esse valor.</strong> O app não estima o preço de mercado do imóvel. A diferença não conta impostos, comissão, dívidas, reforma nem desocupação, e não indica bom negócio. Em disputa, o valor final pode ser maior que o da lista.</p>
+<h3 id="filtros">Filtros</h3>
+<p>Toque no botão de filtros, à direita do campo de busca (o número mostra quantos estão ativos). Tudo vale na hora, sem botão de confirmar.</p>
+<ul>
+<li>“Buscar por texto”, “Cidade” (toque em “Escolher cidades”; depois de escolhida, o botão passa a “Alterar cidades”) e “Preço” (campos “De” e “Até”, ou os atalhos de valor).</li>
+<li>“Tipo de imóvel” e “Forma de venda” (venda direta, venda online, leilão, licitação e “Outras formas”). O “?” ao lado explica cada termo.</li>
+<li>“Desconto mínimo sobre a avaliação da Caixa”, com os atalhos “Qualquer”, “20%”, “30%”, “40%” e “50%”.</li>
+<li>“Quartos”, “Área mínima”, “Vagas de garagem” e “Pagamento” (“Aceita financiamento”, conforme a lista da Caixa).</li>
+<li>Imóveis sem informação de quartos, área ou vagas ficam de fora quando você usa esse filtro; o app avisa quantos foram.</li>
+</ul>
+<p>Em cada grupo ativo, a nota “Sem este filtro: N imóveis” mostra quantos haveria sem ele (por exemplo, “Sem este filtro: 15 imóveis”). O botão “Ver N imóveis” volta à lista. “Limpar” tira todos os filtros, e o aviso “Filtros limpos.” traz “Desfazer”.</p>
+<figure><img src="como-usar/filtros.webp" width="360" height="760" alt="Tela Filtros com a cidade Cidade Exemplo escolhida e o botão Alterar cidades, o preço até R$ 300.000 e, em cada grupo, uma nota com quantos imóveis haveria sem aquele filtro (Sem este filtro: 15 imóveis e Sem o preço máximo: 15 imóveis). No rodapé, os botões Limpar e Ver 12 imóveis." loading="lazy"><figcaption>Filtros de cidade e de preço máximo. A nota embaixo de cada grupo mostra quantos imóveis haveria sem ele. Imagem com dados de demonstração.</figcaption></figure>
+<h3 id="lista-desatualizada">Quando a lista está desatualizada</h3>
+<p>Se a data da lista tiver mais de 2 dias, a linha ganha o ícone de atenção e o texto “Pode estar desatualizada.” Confira o anúncio no site da Caixa antes de decidir. Veja também <a href="#quando-algo-nao-carrega">Quando algo não carrega</a>.</p>
+<figure><img src="como-usar/lista-desatualizada.webp" width="360" height="132" alt="Alto da aba Buscar com a linha de aviso da data da lista: ícone de atenção e o texto App independente. Não é da Caixa. Pode estar desatualizada." loading="lazy"><figcaption>Linha da data da lista com o aviso de atenção. A data é inventada. Imagem com dados de demonstração.</figcaption></figure>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="ver-um-imovel">Ver um imóvel</h2>
+<p>Toque num cartão. A página do imóvel junta o que a lista traz e o que o app lê da página do anúncio no site da Caixa na hora em que você abre.</p>
+<ul>
+<li><strong>Galeria.</strong> Deslize para ver as fotos; toque numa foto para abrir em tela cheia.</li>
+<li><strong>Preço na lista da Caixa.</strong> O “?” explica o termo. <strong>Aviso no app:</strong> “A avaliação não garante que dê para revender por esse valor.”</li>
+<li><strong>Barra de baixo.</strong> “Conferir no site da Caixa” abre o anúncio. O coração salva nos favoritos e o botão de compartilhar envia o resumo do imóvel.</li>
+</ul>
+<figure><img src="como-usar/detalhe-topo.webp" width="360" height="760" alt="Topo da página de um imóvel: ilustração de exemplo no lugar da foto, com a nota Foto de exemplo (imóvel inventado), tipo e local, o preço na lista, a régua 40% abaixo da avaliação da Caixa e, embaixo, os botões Conferir no site da Caixa, favoritar e compartilhar." loading="lazy"><figcaption>Topo da página do imóvel. A “foto” é uma ilustração. Imagem com dados de demonstração.</figcaption></figure>
+<h3 id="fonte-e-conferencia">Fonte e conferência</h3>
+<p>O bloco “Fonte e conferência” traz este aviso (a data é a da lista que você está vendo):</p>
+<p><strong>Aviso no app:</strong> “App independente, sem ligação com a Caixa. Dados da lista pública da Caixa de 27/12 e da página do imóvel lida agora. Podem estar desatualizados ou incompletos. Para a compra valem o anúncio no site da Caixa, a proposta, o edital e as regras da venda. Confira preço, datas, condições, dívidas e ocupação antes de propor.”</p>
+<h3 id="como-participar">Como participar</h3>
+<p>O bloco “Como participar” mostra a forma de venda e o que ela quer dizer (o “?” abre a explicação). Quando a Caixa informa, traz também:</p>
+<ul>
+<li><strong>Datas</strong> e, nos leilões, o lance mínimo de cada um.</li>
+<li><strong>Leiloeiro</strong>, em leilão e licitação.</li>
+<li><strong>Edital:</strong> o documento com as regras da venda. Ele prevalece sobre qualquer resumo do app.</li>
+<li><strong>Matrícula:</strong> o documento do cartório de imóveis que mostra o dono e a história do imóvel. O app não analisa o PDF.</li>
+</ul>
+<figure><img src="como-usar/detalhe-participar.webp" width="360" height="760" alt="Bloco Como participar de um imóvel de venda direta: a forma de venda Venda Direta Online com a explicação, o edital e a matrícula com links para abrir os PDFs e o atalho Passo a passo da compra. Abaixo, o começo de O que conferir antes de propor." loading="lazy"><figcaption>Bloco “Como participar” de um imóvel de venda direta. Imagem com dados de demonstração. Os textos na tela são os da versão 1.1.0; regras e percentuais podem mudar: valem o edital e o anúncio.</figcaption></figure>
+<p>O link “Passo a passo da compra ›” leva ao guia do app (veja <a href="#como-comprar">Como comprar</a>). O app não participa do leilão nem recebe proposta.</p>
+<h3 id="o-que-conferir-antes-de-propor">O que conferir antes de propor</h3>
+<p>O bloco tem cinco linhas, sempre visíveis: “Ocupação”, “Dívidas (condomínio, IPTU e outras)”, “Documentação”, “Datas” e “Formas de pagamento”. Cada uma traz um ícone e uma palavra: “Informado no anúncio”, “Não informado”, “Não carregado” ou “Não verificado”. Nenhuma linha diz que o imóvel está livre, desocupado ou regular. Sobre a ocupação:</p>
+<div class="aviso"><p><strong>Aviso no app:</strong> O app não verifica a ocupação. O imóvel pode estar ocupado: segundo a cartilha da Caixa, ele é vendido no estado em que se encontra, inclusive com a ocupação. A desocupação pode ter custo; confira no anúncio e no edital.</p></div>
+<h3 id="detalhes-e-mapa">Detalhes e mapa</h3>
+<p>Mais abaixo, “Detalhes” lista áreas, quartos, vagas, endereço, matrícula, comarca e o número do imóvel. “Ver no mapa” abre o endereço no aplicativo de mapas do celular. Se você salvou o imóvel, aparece o campo “Minhas anotações”.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="estimativa-de-custos">Estimativa de custos</h2>
+<p>Na página do imóvel, o bloco “Estimativa do custo total” mostra a estimativa, por exemplo “Estimativa: R$ 126.000”. É uma estimativa, não um orçamento. Para ver a conta, toque em “Ajustar a estimativa ›” nesse bloco: abre a tela de custos, com a calculadora.</p>
+<p><strong>Não inclui reforma, dívidas, desocupação nem outros custos. Pode ser maior ou menor.</strong></p>
+<figure><img src="como-usar/estimativa-custos.webp" width="360" height="760" alt="Tela Estimativa do custo total, pago à vista: o valor estimado em destaque, a frase com as premissas (ITBI de 3% e escritura e registro de 2%, estimativas do app), o aviso do que a estimativa não inclui e o começo da lista de itens, com o lance, o ITBI e a escritura e registro." loading="lazy"><figcaption>Tela de custos de um imóvel pago à vista. Imagem com dados de demonstração. Os textos na tela são os da versão 1.1.0; regras e percentuais podem mudar: valem o edital e o anúncio.</figcaption></figure>
+<h3 id="ajustar-a-conta">Ajustar a conta</h3>
+<p>Em “Ajuste a conta” você muda:</p>
+<ul>
+<li>“Lance ou proposta (R$)” e “Como vai pagar?” (“À vista” ou “Financiamento ou FGTS”);</li>
+<li>“ITBI (%), estimativa” e “Escritura e registro (%)” (ou “Registro do contrato (%)” no financiamento);</li>
+<li>“Condomínio e IPTU atrasados (R$)”, “Desocupação (R$)” e “Reforma (R$)”.</li>
+</ul>
+<p>ITBI é o imposto da prefeitura para passar o imóvel para o seu nome. Sobre o ITBI, na versão 1.1.0 o app diz: “Valor de exemplo (3%). A prefeitura define a alíquota e o valor sobre o qual o imposto é calculado, que pode ser diferente do seu lance. Confirme na prefeitura ou no cartório.” O percentual de cartório também é uma estimativa do app e varia por estado.</p>
+<p>Sobre as dívidas, <strong>aviso no app:</strong> “Preencha o que o anúncio ou a proposta disser que fica com você. Se nada constar, a cartilha da Caixa diz que a Caixa paga, segundo as regras da venda: confirme na proposta.”</p>
+<p>No fim da tela, <strong>aviso no app:</strong> “Valores estimados, com base na cartilha “Como comprar? Imóveis Caixa” (novembro de 2026). Confirme o ITBI na prefeitura e as despesas no anúncio e na proposta antes de propor. O edital e o anúncio prevalecem.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="favoritos">Favoritos e lembretes de leilão</h2>
+<p>Toque no coração de um imóvel, na busca ou na página dele, para guardá-lo aqui. Os favoritos ficam guardados no seu aparelho (e podem entrar no backup do próprio celular).</p>
+<h3 id="anotacoes">Anotações</h3>
+<p>Na página de um imóvel salvo, escreva no campo “Minhas anotações” (por exemplo, “visitar no sábado, perguntar sobre o condomínio”). A anotação aparece no cartão do favorito e fica salva mesmo depois de o imóvel sair da lista da Caixa.</p>
+<h3 id="sairam-da-lista">Saíram da lista</h3>
+<p>Quando um favorito deixa de aparecer na lista da Caixa, ele vai para o grupo “Saíram da lista”, com um aviso como este: “Não apareceu na lista da Caixa de 27/12/2026. Pode ter sido vendido ou retirado.” Confira no site da Caixa.</p>
+<figure><img src="como-usar/favoritos.webp" width="360" height="556" alt="Aba Favoritos, rolada até o grupo Saíram da lista: no alto, o fim de um imóvel em andamento com a anotação Ver o condomínio e agendar visita; depois, o imóvel que saiu da lista, com o aviso Não apareceu na lista da Caixa, pode ter sido vendido ou retirado, e a anotação dele." loading="lazy"><figcaption>Aba Favoritos rolada até o grupo “Saíram da lista”. Imagem com dados de demonstração.</figcaption></figure>
+<h3 id="comparar">Comparar</h3>
+<p>Com dois ou mais favoritos, toque em “Comparar”, marque de 2 a 3 imóveis e toque em “Comparar” de novo (“Cancelar” desiste). A tela mostra os imóveis lado a lado. <strong>Aviso no app:</strong> “Só dados da lista da Caixa e do que já foi carregado neste aparelho. A comparação não indica qual imóvel é melhor.”</p>
+<h3 id="lembretes-de-leilao">Lembretes de leilão e licitação</h3>
+<p>Para ter lembretes de um imóvel de leilão ou licitação, abra a página dele, com internet, e salve-o. Se salvou pelo coração na lista, abra a página depois: é nela que o app lê as datas. Com as notificações permitidas, o app agenda um aviso na véspera, às 9h, e outro 2 horas antes de cada data. O app considera o horário do anúncio como horário de Brasília: confira a data, a hora e o fuso no edital. Se o edital mudar a data, abra o favorito para o lembrete se atualizar. O lembrete depende do celular e pode atrasar ou não aparecer: não o use como única garantia. É só um aviso seu: o app não participa do leilão nem recebe proposta.</p>
+<h3 id="remover-e-desfazer">Remover e desfazer</h3>
+<p>Para tirar um favorito, toque no coração.</p>
+<ul>
+<li>Na aba “Favoritos”, o aviso “Removido dos favoritos.” traz o botão “Desfazer” por alguns segundos.</li>
+<li>Na busca e na página do imóvel, o coração remove na hora, sem aviso e sem “Desfazer”.</li>
+</ul>
+<p>Ao remover, a anotação do imóvel é apagada (na aba “Favoritos”, depois do prazo do “Desfazer”).</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="alertas">Alertas e avisos</h2>
+<p>Um alerta guarda uma busca e avisa quando entra imóvel novo nela. Veja como criar um.</p>
+<h3 id="criar-um-alerta">Criar um alerta</h3>
+<ol>
+<li>Na aba “Buscar”, escolha o estado e os filtros (cidade, preço, tipo…).</li>
+<li>Toque em “Avisar” (o botão com um sino, ao lado de “Ordenar”, acima da lista). Se já existe um alerta com esses filtros, o botão se chama “Ver alerta”.</li>
+<li>Se as notificações ainda não estiverem liberadas, o app pergunta “Permitir notificações?”. Toque em “Avisar” para continuar ou em “Agora não”. O celular pode pedir a permissão em seguida.</li>
+<li>O aviso “Alerta criado” traz o botão “Ver”.</li>
+</ol>
+<h3 id="avisos-e-notificacoes">Avisos e notificações</h3>
+<p><strong>Aviso no app:</strong> “Na aba Buscar, escolha o estado e os filtros (cidade, preço, tipo…) e toque em “Avisar”. O app confere as listas da Caixa em segundo plano, quando o celular permite, e avisa quando entrar imóvel novo, quando um favorito baixar de preço ou sair da lista. Os avisos podem atrasar.”</p>
+<p>Os avisos dependem do que o celular permite. Se as notificações estiverem desligadas, a aba Alertas mostra “As notificações estão desligadas: os alertas continuam aqui, mas o app não consegue avisar.” Toque em “Ligar notificações” ou ligue nas configurações do celular. Abrir o app também tenta atualizar as listas.</p>
+<figure><img src="como-usar/alertas.webp" width="360" height="460" alt="Aba Alertas com o aviso As notificações estão desligadas e o botão Ligar notificações, e um alerta chamado Apartamento e Casa em Cidade Exemplo até R$ 300 mil, com 10 imóveis à venda, 3 imóveis novos e 1 preço que caiu." loading="lazy"><figcaption>Aba Alertas com as notificações desligadas. Imagem com dados de demonstração.</figcaption></figure>
+<h3 id="ver-ou-excluir-um-alerta">Ver ou excluir um alerta</h3>
+<p>Toque no alerta para ver os imóveis dele. O cartão diz “Desde a sua última visita” e quantos imóveis são novos ou tiveram o preço reduzido. Na tela do alerta, “Ver na busca” abre a busca com os filtros e “Excluir” apaga o alerta (o app pergunta antes). Quando ele não tem nenhum imóvel, aparece este aviso:</p>
+<p><strong>Aviso no app:</strong> “O alerta continua ligado: o app avisa quando a lista da Caixa trouxer imóvel que atenda a ele. Você também pode ajustar os filtros na busca.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="como-comprar">Como comprar</h2>
+<p>O app não faz a compra. Em “Mais”, o item “Como comprar um imóvel da Caixa” abre um guia em passos, que resume a cartilha da Caixa e mostra, na própria tela, a data em que foi conferido. No fim dele, o botão “Cartilha completa da Caixa (PDF)” abre a cartilha. O edital e o anúncio prevalecem.</p>
+
+<h2 id="quando-algo-nao-carrega">Quando algo não carrega</h2>
+<ul>
+<li><strong>A lista do estado.</strong> Uma linha de aviso diz o motivo, por exemplo “Sem conexão para atualizar a lista.” ou “O site da Caixa não respondeu. O app tenta de novo mais tarde.” Se houver lista salva, ela continua na tela, com a data. Toque em “Tentar de novo”.</li>
+<li><strong>A página do imóvel.</strong> O preço da lista continua na tela, e “Tentar de novo” lê a página outra vez. Depois de 3 tentativas, o aviso é: “Você já tentou 3 vezes. Abra o anúncio no site da Caixa.”</li>
+<li><strong>Uma foto.</strong> Aparece “Não consegui carregar esta foto.” com o botão “Tentar de novo”.</li>
+</ul>
+
+<h2 id="remover-anuncios-e-restaurar-a-compra">Remover anúncios e restaurar a compra</h2>
+<p>O Radar de Imóveis é gratuito e tem anúncios. Para tirá-los, vá em <strong>Mais &gt; Remover anúncios</strong> e faça a compra única pela sua loja de aplicativos (Google Play ou App Store). O pagamento é feito pela loja.</p>
+<p>Se você já comprou e trocou de celular ou reinstalou o app, na mesma tela toque em “Restaurar compras”. Use a mesma conta da loja da compra. Se o item não aparece, a opção não está disponível no seu aparelho no momento.</p>
+
+<h2 id="privacidade">Privacidade</h2>
+<p>Em resumo, sem substituir a política de privacidade completa:</p>
+<ul>
+<li>O app não pede cadastro nem login. Favoritos, anotações, alertas e filtros ficam guardados no seu aparelho: o app não tem servidor próprio e não recebemos esses dados. O backup do próprio celular, se ligado, pode incluir uma cópia na sua conta Google ou iCloud.</li>
+<li>Os avisos e os lembretes são gerados no próprio aparelho.</li>
+<li>Os anúncios são exibidos pelo Google AdMob, que coleta alguns dados técnicos do aparelho, como explica a política.</li>
+</ul>
+<p>Leia a política completa: <a href="https://douglasfmiyamoto.github.io/radar-imoveis/privacidade.html">Política de privacidade</a>. No app, em “Mais”, ficam também “Fonte dos dados” e “Contato e suporte”.</p>
+
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+<h3 id="o-imovel-sumiu-da-lista">O imóvel sumiu da lista. O que aconteceu?</h3>
+<p>Se você o salvou, a página dele avisa: “Este imóvel não apareceu na última lista da Caixa. Pode ter sido vendido ou retirado: confira no site da Caixa.” O imóvel vai para “Saíram da lista” nos favoritos, com a sua anotação.</p>
+<h3 id="o-preco-e-o-valor-final">O preço da lista é o valor que vou pagar?</h3>
+<p>Não necessariamente. O app chama de “Preço na lista da Caixa” e avisa que, em disputa, o valor final pode ser maior. Além do preço, há custos por fora: veja a “Estimativa do custo total”, que é uma estimativa, não um orçamento. Confira o valor mínimo e as condições no anúncio e no edital.</p>
+<h3 id="o-que-e-abaixo-da-avaliacao">O que quer dizer “% abaixo da avaliação da Caixa”?</h3>
+<p>É quanto o preço da lista fica abaixo do valor de avaliação que a Caixa atribui ao imóvel. A avaliação é da Caixa e não garante que dê para revender por esse valor. A diferença não conta impostos, comissão, dívidas, reforma nem desocupação e não indica bom negócio.</p>
+<h3 id="nao-recebi-o-aviso">Criei um alerta e não recebi aviso. E agora?</h3>
+<ul>
+<li>Veja se as notificações do app estão ligadas: a aba Alertas mostra o aviso e o botão “Ligar notificações”.</li>
+<li>Os avisos podem atrasar: o app confere as listas em segundo plano, quando o celular permite.</li>
+<li>Pode não haver novidade: o app só avisa quando a lista da Caixa muda de um jeito que atende ao alerta.</li>
+<li>Abrir o app também tenta atualizar as listas.</li>
+</ul>
+<h3 id="posso-dar-lance-pelo-app">Posso dar lance ou fazer proposta pelo app?</h3>
+<p>Não. O app não vende imóvel, não recebe proposta e não dá lance. A compra é feita no site e nos canais da Caixa, ou com o leiloeiro indicado no edital. Os lembretes de leilão são só um aviso seu.</p>
+<h3 id="a-estimativa-e-confiavel">A estimativa de custos é confiável?</h3>
+<p>Ela ajuda a ter uma ideia, mas é só uma estimativa. Não inclui reforma, dívidas, desocupação nem outros custos, e pode ser maior ou menor. Os percentuais de ITBI e de cartório são estimativas do app que você pode ajustar. Confirme o ITBI na prefeitura e as despesas no anúncio e na proposta antes de propor.</p>
+<h3 id="a-lista-do-estado-nao-atualiza">A lista do meu estado não atualiza</h3>
+<p>Veja a linha de aviso no alto da aba Buscar: ela diz o motivo e a data da lista que está sendo mostrada. Toque em “Tentar de novo”. Se o site da Caixa não responder, o app tenta de novo mais tarde.</p>
+<h3 id="as-fotos-nao-carregam">As fotos ou a página do imóvel não carregam</h3>
+<p>A página de cada imóvel vem do site da Caixa na hora em que você abre. Toque em “Tentar de novo”. Se não funcionar, abra o anúncio no site da Caixa pelo botão de baixo da página, “Conferir no site da Caixa” (ou “Ver anúncio no site da Caixa”, se a página não carregou). As informações da lista continuam disponíveis.</p>
+<h3 id="mais-de-um-estado">Posso acompanhar mais de um estado?</h3>
+<p>Sim. Em cada estado que você escolher, o app tenta atualizar a lista todo dia, e os alertas podem ser de estados diferentes. A busca mostra um estado por vez: toque na sigla no alto da aba Buscar para trocar. Para deixar de acompanhar um estado, toque em “Parar” na lista de estados.</p>
+<h3 id="como-recebo-o-lembrete-do-leilao">Como recebo o lembrete do leilão?</h3>
+<p>Abra a página do imóvel de leilão ou licitação, com internet, e salve-o. Com as notificações permitidas, o app agenda um aviso na véspera, às 9h, e outro 2 horas antes de cada data. O lembrete depende do celular e pode atrasar ou não aparecer: não o use como única garantia. Veja <a href="#lembretes-de-leilao">Lembretes de leilão e licitação</a>.</p>
+<h3 id="comprei-e-os-anuncios-voltaram">Comprei “Remover anúncios” e os anúncios voltaram</h3>
+<p>Em “Mais &gt; Remover anúncios”, toque em “Restaurar compras”, usando a mesma conta da loja (Google Play ou App Store) em que a compra foi feita. Se o item não aparece, a opção não está disponível no seu aparelho no momento.</p>
+<h3 id="troquei-de-celular">Troquei de celular. Perdi meus favoritos e alertas?</h3>
+<p>O app não tem cadastro, cópia própria nem exportação. Favoritos, anotações, alertas e filtros são guardados no seu aparelho. Se o backup do celular (conta Google ou iCloud) estiver ligado, o sistema pode copiar esses dados e restaurá-los no celular novo, mas o app não garante essa restauração. Se não voltarem, refaça os alertas e os favoritos. Se tiver comprado “Remover anúncios”, use “Restaurar compras” com a mesma conta da loja.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="contato">Contato</h2>
+<p>Dúvidas, erros ou pedidos sobre os seus dados: escreva para <a href="mailto:lilianemiyamotoo@gmail.com?subject=Radar%20de%20Im%C3%B3veis">lilianemiyamotoo@gmail.com</a>.</p>
+<p>Para ajudar, informe o modelo do celular, o estado que você acompanha e o que aconteceu. Não envie senhas nem dados que você não queira compartilhar.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+  </div>
+  <p class="topo" style="margin-top:40px"><a href="./">Página do Radar de Imóveis</a><a href="privacidade.html">Política de privacidade</a></p>
+  <p class="sub">Para voltar ao app, toque no botão de fechar no alto da tela (o X, no Android).</p>
+  <p class="sub">App independente. Não é da Caixa. Dados do site público da Caixa.</p>
+</main>
+</body>
+</html>
