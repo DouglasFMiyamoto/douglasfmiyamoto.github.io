@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AposentaJá · Como usar o app</title>
+<meta name="description" content="Manual do usuário do AposentaJá: como importar o extrato do CNIS, digitar períodos, ler a data estimada, simular e usar o relatório completo, passo a passo.">
+<link rel="canonical" href="https://douglasfmiyamoto.github.io/aposentaja/como-usar.html">
+<link rel="stylesheet" href="../como-usar.css">
+<style>
+  :root { --accent: #0f766e; --fonte: 112.5%; --linha: 1.65; --alvo: 44px; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #5eead4; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<main>
+  <p class="topo"><a href="./">Página do AposentaJá</a><a href="privacidade.html">Política de privacidade</a></p>
+  <h1>Como usar o AposentaJá</h1>
+  <p class="sub">Versão 1.0.3 do app · Atualizado em 28 de dezembro de 2026</p>
+  <p class="sub">Se a sua tela for diferente das imagens, atualize o app. Para voltar ao app, toque em Fechar (X) no alto da tela.</p>
+
+<h2 id="antes-de-tudo">Antes de tudo</h2>
+<div class="aviso">
+  <p><strong>Aviso no app:</strong> “O AposentaJá é um simulador: mostra uma estimativa feita com as regras públicas do INSS e os dados informados. Não garante direito nem valor, e só o INSS concede a aposentadoria.”</p>
+  <p>“Confira seus dados no Meu INSS antes de pedir. O pedido ao INSS pode ser feito por você mesmo, sem advogado. Se tiver dúvida ou um caso que o app não calcula (tempo especial, deficiência, magistério, trabalho rural, vínculos que não aparecem no CNIS), um advogado previdenciarista pode ajudar.”</p>
+  <p>“Não calcula aposentadoria especial (insalubridade ou periculosidade), de professor, da pessoa com deficiência, rural nem de servidor público. Também não calcula a aposentadoria proporcional da regra anterior à EC 20/1998 nem a carência menor do art. 142 da Lei 8.213/1991 (para quem se inscreveu no INSS até 24/07/1991 e cumpriu os requisitos até 2010): o app usa sempre 180 meses de carência.”</p>
+  <p>“Este app não tem ligação com o INSS nem com o governo.”</p>
+</div>
+<p>As pessoas, empresas, datas e valores usados nos exemplos e nas imagens deste manual são inventados (“Pessoa de exemplo”, “Empresa Exemplo A” e “Empresa Exemplo B”).</p>
+
+<div class="resumo comece">
+  <h2 style="margin-top:0">Comece por aqui</h2>
+  <ul>
+    <li><a href="#passos-do-cnis">Informar meu tempo de trabalho</a></li>
+    <li><a href="#passos-do-resultado">Entender a data que o app mostra</a></li>
+    <li><a href="#perguntas-frequentes">Se eu ficar com dúvida</a></li>
+  </ul>
+</div>
+
+  <nav class="resumo indice" id="indice" aria-label="Índice" style="margin-top:16px">
+    <h2>Neste manual</h2>
+    <ol>
+      <li><a href="#como-o-app-e-organizado">Como o app é organizado</a></li>
+      <li><a href="#primeiros-passos">Primeiros passos</a></li>
+      <li><a href="#importar-o-cnis">Importar o CNIS</a></li>
+      <li><a href="#digitar-ou-corrigir-periodos">Digitar ou corrigir períodos</a></li>
+      <li><a href="#entender-o-resultado">Entender o Resultado</a></li>
+      <li><a href="#simular">Simular “e se”</a></li>
+      <li><a href="#relatorio-completo">Relatório completo</a></li>
+      <li><a href="#mais-de-uma-pessoa">Cuidar de mais de uma pessoa</a></li>
+      <li><a href="#avisos-de-marcos">Avisos perto da data estimada</a></li>
+      <li><a href="#sem-internet-e-tabelas">Sem internet e tabelas do ano</a></li>
+      <li><a href="#seus-dados-anuncios-e-compra">Seus dados, anúncios e compra</a></li>
+      <li>
+        <details>
+          <summary>Perguntas frequentes (11)</summary>
+          <ul>
+            <li><a href="#posso-confiar-na-data">Posso confiar na data que o app mostra?</a></li>
+            <li><a href="#por-que-a-data-e-mais-tarde">Falta pouco para completar 30 ou 35 anos. Por que a data é mais tarde?</a></li>
+            <li><a href="#app-ou-meu-inss">O AposentaJá substitui o Meu INSS ou um advogado?</a></li>
+            <li><a href="#nao-consigo-baixar-o-cnis">Não consigo baixar o CNIS. E agora?</a></li>
+            <li><a href="#precisa-de-atencao">O que significam “Precisa de atenção” e “Conferir no INSS”?</a></li>
+            <li><a href="#usar-para-outra-pessoa">Posso usar o app para o meu pai ou a minha mãe?</a></li>
+            <li><a href="#valor-bloqueado">Por que o valor aparece como “R$ •.•••”?</a></li>
+            <li><a href="#comprei-e-nao-apareceu">Comprei o relatório e ele não apareceu. Troquei de celular. E agora?</a></li>
+            <li><a href="#casos-que-o-app-nao-calcula">O app calcula servidor público, rural, professor, deficiência ou tempo especial?</a></li>
+            <li><a href="#meus-dados-vao-para-algum-lugar">Meus dados vão para algum lugar?</a></li>
+            <li><a href="#nao-recebi-os-avisos">Não recebi os avisos. O que fazer?</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="#contato">Contato</a></li>
+    </ol>
+  </nav>
+
+  <div id="conteudo" tabindex="-1">
+
+<h2 id="como-o-app-e-organizado">Como o app é organizado</h2>
+<p>Embaixo da tela ficam quatro abas:</p>
+<div class="tabela" tabindex="0" role="region" aria-label="As quatro abas do app"><table><thead><tr><th scope="col">Aba</th><th scope="col">Para que serve</th></tr></thead><tbody><tr><td>Resultado</td><td>Mostra a data estimada, a regra, o tempo de contribuição “Até hoje”, “Todas as regras” e o cartão do “Relatório completo”.</td></tr><tr><td>Períodos</td><td>Lista o tempo de contribuição, o que conferir em “Conferir no INSS” e “Seus períodos”. Tem os botões para importar o CNIS e incluir um período.</td></tr><tr><td>Simular</td><td>Deixa você escolher o que acontece “Daqui para frente”: continuar ou parar de contribuir, e com qual salário.</td></tr><tr><td>Mais</td><td>Perfis, este manual (“Como usar o AposentaJá”), “Seus dados”, “Compras”, privacidade e contato.</td></tr></tbody></table></div>
+<p>O relatório completo abre pelo cartão “Relatório completo” (ou “Ver o relatório completo”), na aba “Resultado”.</p>
+<figure><img src="como-usar/mais-ajuda.webp" width="360" height="450" alt="Aba Mais com o título Mais, a seção Perfis com um perfil em uso e o botão Novo perfil, e a seção Ajuda com o cartão Como usar o AposentaJá, o texto Passo a passo: do extrato do INSS ao resultado e o link Abrir." loading="lazy"><figcaption>Este manual abre pelo cartão “Como usar o AposentaJá”, na seção “Ajuda” da aba “Mais”. Imagem com dados de demonstração.</figcaption></figure>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="primeiros-passos">Primeiros passos</h2>
+<p>Na primeira abertura, o app mostra uma apresentação e pede os dados da pessoa para quem vai calcular.</p>
+<h3 id="criar-o-primeiro-perfil">Criar o primeiro perfil</h3>
+<ol>
+<li>Leia a tela “Antes de começar” e toque em “Entendi, vamos começar”.</li>
+<li>Em “Para quem vamos calcular?”, preencha o “Nome do perfil”. O app sugere “Eu”.</li>
+<li>Escolha “Feminino” ou “Masculino”.</li>
+<li>Digite a “Data de nascimento” no formato DD/MM/AAAA.</li>
+<li>Toque em “Continuar”.</li>
+</ol>
+<p>Se faltar algo, o app mostra o aviso “Falta:” com o que preencher. Uma data que não existe aparece como “Data inválida”.</p>
+<p><strong>Aviso no app:</strong> “As regras do INSS mudam conforme o sexo informado no cadastro.”</p>
+<figure><img src="como-usar/cadastro-falta.webp" width="360" height="760" alt="Tela Para quem vamos calcular? com o aviso Depois você pode cadastrar outras pessoas, como pais ou cônjuge, o campo Nome do perfil com Eu, as opções Feminino e Masculino, o campo Data de nascimento, o aviso Falta com Escolha o sexo e Informe a data de nascimento, e o botão Continuar." loading="lazy"><figcaption>O aviso “Falta:” diz o que ainda precisa ser preenchido. Imagem com dados de demonstração.</figcaption></figure>
+<p>Depois do cadastro, o app abre a tela “Importe o extrato do INSS”. Para usar o extrato, veja <a href="#importar-o-cnis">Importar o CNIS</a>. Para digitar os períodos, toque em “Prefiro digitar os períodos” (veja <a href="#digitar-ou-corrigir-periodos">Digitar ou corrigir períodos</a>).</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="importar-o-cnis">Importar o CNIS</h2>
+<p>“O extrato do CNIS traz todos os seus vínculos e salários.” O app lê o PDF desse extrato e preenche os seus períodos.</p>
+<div class="aviso">
+  <p><strong>Aviso no app:</strong> “Nunca peça nem digite a senha do gov.br de outra pessoa. A senha é pessoal. O app só lê o PDF do extrato.”</p>
+</div>
+<h3 id="passos-do-cnis">Importar o extrato do INSS, passo a passo</h3>
+<p>Na aba “Períodos” toque em “Importar o CNIS” (ou, no primeiro uso, siga a tela “Importe o extrato do INSS”). O app mostra “Como baixar o CNIS”:</p>
+<ol>
+<li>“Abra o app ou o site Meu INSS e entre com a sua conta gov.br.”</li>
+<li>“Toque em "Extrato de contribuições".”</li>
+<li>“Toque em "Baixar documento" e escolha "Vínculos, contribuições e remunerações".”</li>
+<li>“O PDF fica na pasta Downloads do celular. Volte aqui, toque em "Escolher o PDF do CNIS" e escolha o arquivo.”</li>
+</ol>
+<p>Esses são os passos que o app mostra. A tela do Meu INSS pode mudar: se for diferente, siga as instruções do próprio Meu INSS. O botão “Abrir o Meu INSS”, na tela do app, abre o site.</p>
+<figure><img src="como-usar/importar-passos.webp" width="360" height="760" alt="Tela Importar o CNIS com o título Importe o extrato do INSS, o aviso sobre a senha do gov.br, a orientação para extrato de outra pessoa e o cartão Como baixar o CNIS com os passos numerados." loading="lazy"><figcaption>Os quatro passos ficam no cartão “Como baixar o CNIS”, na tela do app. Imagem com dados de demonstração.</figcaption></figure>
+<p><strong>Aviso no app:</strong> “Se o extrato for de outra pessoa, peça que ela mesma entre no Meu INSS, baixe o PDF e envie para você. O PDF traz CPF e dados de salários: compartilhe só com quem você confia e apague depois de importar.”</p>
+<p><strong>Aviso no app:</strong> “O app lê o PDF aqui no aparelho e apaga a cópia que usou. O arquivo original continua na pasta Downloads: apague-o se não precisar mais. O app não envia o extrato nem os seus perfis para nenhum servidor.”</p>
+
+<h3 id="conferir-o-que-foi-lido">Conferir o que foi lido</h3>
+<ol>
+<li>Toque em “Escolher o PDF do CNIS” e escolha o arquivo.</li>
+<li>Na tela “Confira o que foi lido”, veja quantos vínculos e meses com salário o app encontrou e o “Tempo de contribuição até hoje”.</li>
+<li>Em “Precisa de atenção”, leia cada cartão. Em “Vínculos”, veja o período de cada empresa.</li>
+<li>Se estiver certo, toque em “Usar estes dados”. Para trocar de arquivo, toque em “Escolher outro arquivo”.</li>
+</ol>
+<figure><img src="como-usar/confira-o-que-foi-lido.webp" width="360" height="760" alt="Tela Confira o que foi lido com um cartão de resumo dos vínculos e dos meses com salário, a seção Precisa de atenção com um cartão da Empresa Exemplo B, e a seção Vínculos com a Empresa Exemplo A e a Empresa Exemplo B." loading="lazy"><figcaption>Cada vínculo mostra o período e quantos salários foram lidos. Imagem com dados de demonstração.</figcaption></figure>
+<p><strong>Aviso no app:</strong> “Você pode corrigir ou incluir períodos depois, na aba Períodos. Se importar de novo, os dados do CNIS são trocados e os períodos que você digitou ficam.”</p>
+
+<h3 id="importar-de-novo">Importar de novo</h3>
+<p>Na aba “Períodos”, depois de uma importação, o botão passa a se chamar “Importar o CNIS de novo”. Abaixo dele aparece “CNIS importado em” e a data. Veja o aviso acima sobre o que muda.</p>
+
+<h3 id="se-o-app-nao-conseguir-ler-o-arquivo">Se o app não conseguir ler o arquivo</h3>
+<p>O app mostra uma destas mensagens na tela “Importe o extrato do INSS”:</p>
+<ul>
+<li>“Não foi possível abrir o arquivo como PDF.”</li>
+<li>“O PDF está protegido por senha.”</li>
+<li>“O arquivo não parece ser o extrato do CNIS baixado no Meu INSS.”</li>
+<li>“Não encontramos vínculos neste extrato.”</li>
+<li>“Não foi possível ler o arquivo. Confira se é o PDF do extrato do CNIS e tente de novo.”</li>
+</ul>
+<p>Confira se o arquivo é o PDF “Vínculos, contribuições e remunerações” e tente de novo. Se não der, digite os períodos (veja <a href="#digitar-ou-corrigir-periodos">Digitar ou corrigir períodos</a>).</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="digitar-ou-corrigir-periodos">Digitar ou corrigir períodos</h2>
+<p>Você pode incluir períodos de trabalho à mão ou corrigir os que vieram do CNIS.</p>
+<h3 id="passos-periodos">Incluir um período</h3>
+<ol>
+<li>Na aba “Períodos”, toque em “Incluir um período”.</li>
+<li>Preencha “Onde (empresa ou descrição)”, “Início” e “Fim”.</li>
+<li>Em “Como contribuía”, escolha “Normal” ou “MEI ou plano simplificado”.</li>
+<li>Toque em “Salvar”.</li>
+</ol>
+<p><strong>Aviso no app:</strong> “Se ainda trabalha lá, use a data de hoje.” (dica do campo “Fim”)</p>
+<p><strong>Aviso no app:</strong> “Normal: carteira assinada, servidor no INSS ou contribuição de 20%. MEI (5%) e plano simplificado (11%) contam para as regras por idade, mas não para as de 30/35 anos de contribuição.”</p>
+<h3 id="corrigir-um-periodo">Corrigir ou excluir um período</h3>
+<ol>
+<li>Na lista “Seus períodos”, toque no cartão do período.</li>
+<li>Mude o que precisar e toque em “Salvar”. Para apagar, toque em “Excluir período”.</li>
+</ol>
+<p><strong>Aviso no app:</strong> “Este período veio do CNIS. Se você importar o CNIS de novo, a correção será desfeita.”</p>
+<p>Cada período mostra “Do CNIS” ou “Digitado”. Se o app achar algo para conferir, a aba mostra a seção “Conferir no INSS”.</p>
+<figure><img src="como-usar/periodos.webp" width="360" height="760" alt="Aba Períodos rolada até a seção Seus períodos, com o aviso da Empresa Exemplo B, os botões Importar o CNIS de novo e Incluir um período, e os cartões da Empresa Exemplo A e da Empresa Exemplo B com a marca Do CNIS e o início do cartão de um período digitado." loading="lazy"><figcaption>Cada período mostra se veio do CNIS ou foi digitado. Imagem com dados de demonstração.</figcaption></figure>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="entender-o-resultado">Entender o Resultado</h2>
+<p>A aba “Resultado” mostra a data estimada pelo app, com a regra e a data de cada regra.</p>
+<h3 id="passos-do-resultado">Ver a data estimada</h3>
+<ol>
+<li>Toque na aba “Resultado”.</li>
+<li>Leia a frase em destaque: “Pela estimativa do app” e o mês. Abaixo ficam a regra, a data e “Faltam”.</li>
+<li>Leia a linha “Estimativa do app, que não é do INSS. Confira seus dados no Meu INSS.”</li>
+<li>Toque em “Ver quais” para abrir a lista dos casos que o app não calcula.</li>
+<li>Role até “Todas as regras” para ver a data de cada uma.</li>
+</ol>
+<p>Cada regra mostra “Cumprida em” e a data, “Em” e a data, ou uma frase que explica por que a regra não vale, como “Não alcança até os 75 anos”.</p>
+<figure><img src="como-usar/resultado.webp" width="360" height="760" alt="Aba Resultado com a frase Pela estimativa do app, o mês em destaque, o nome da regra, a data e Faltam, o texto O app não calcula alguns casos com o link Ver quais, a linha Estimativa do app, que não é do INSS, e o quadro Quanto você pode receber com o valor bloqueado e o botão Ver o valor estimado." loading="lazy"><figcaption>A data em destaque, a regra e o que falta. O valor por mês fica bloqueado até a compra do relatório completo. Exemplo inventado. Não é a sua data. Imagem com dados de demonstração.</figcaption></figure>
+<p><strong>Aviso no app:</strong> “Trabalho com insalubridade ou periculosidade (tempo especial), deficiência, magistério, trabalho rural ou vínculos que não aparecem no CNIS podem antecipar a aposentadoria. Nesses casos, um advogado previdenciarista pode ajudar.” (cartão “Casos que o app não calcula”)</p>
+<p>Se ainda não há períodos, a aba mostra “Faltam suas contribuições” e os botões “Importar o CNIS” e “Digitar um período”.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="simular">Simular “e se”</h2>
+<p>A aba “Simular” mostra como a data muda se você continuar ou parar de contribuir. As escolhas valem também para o Resultado.</p>
+<h3 id="passos-simular">Mudar as escolhas</h3>
+<ol>
+<li>Toque na aba “Simular”.</li>
+<li>Em “Daqui para frente”, escolha “Continuo contribuindo” ou “Parei de contribuir”.</li>
+<li>Em “Salário de contribuição”, digite o valor em “Por mês, em valores de hoje”. Ou toque em “Salário mínimo” ou “Teto do INSS”.</li>
+<li>Se aparecer “Meses sem salário informado”, preencha “Salário estimado nesses meses, em valores de hoje”.</li>
+<li>Leia no alto: “Com estas escolhas, pela estimativa do app” e o mês.</li>
+</ol>
+<p><strong>Aviso no app:</strong> “Vazio, o app usa o salário mínimo, como o INSS faz até o salário ser comprovado (holerite ou carteira de trabalho). Se você ganhava mais, informe um valor médio: o resultado fica menos preciso.” (dica do campo “Salário estimado nesses meses”)</p>
+<p>Toque em “O que é salário de contribuição?” para ler a explicação do próprio app.</p>
+<figure><img src="como-usar/simular.webp" width="360" height="760" alt="Aba Simular com o quadro Com estas escolhas, pela estimativa do app, o mês em destaque e o nome da regra, o link O valor estimado está no relatório completo, a seção Daqui para frente com as opções Continuo contribuindo e Parei de contribuir, e o início da seção Salário de contribuição." loading="lazy"><figcaption>O quadro do alto muda quando você muda as escolhas. Exemplo inventado. Não é a sua data. Imagem com dados de demonstração.</figcaption></figure>
+<p>Junto da data, a aba repete: “Estimativa do app, que não é do INSS. Confira seus dados no Meu INSS.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="relatorio-completo">Relatório completo</h2>
+<p>O relatório completo é opcional e pago dentro do app. Ele traz o valor estimado por mês de cada regra.</p>
+<h3 id="passos-relatorio">Ver o que o relatório traz</h3>
+<ol>
+<li>Na aba “Resultado”, toque no cartão “Relatório completo”.</li>
+<li>Leia a lista do que o relatório traz e o quadro “Antes de comprar”.</li>
+<li>Leia o quadro “Reembolso”.</li>
+<li>Para comprar, toque no botão de compra. Ele mostra o preço da loja.</li>
+<li>Depois da compra, toque em “Gerar PDF” para guardar ou compartilhar.</li>
+</ol>
+<figure><img src="como-usar/relatorio-completo.webp" width="360" height="560" alt="Tela Relatório completo de Pessoa de exemplo com a lista do que o relatório traz: o valor estimado por mês de cada regra, a comparação entre datas, cada requisito, como o valor foi calculado, o que conferir no INSS e o PDF para guardar." loading="lazy"><figcaption>A tela de antes da compra, cortada acima do botão de comprar. Imagem com dados de demonstração.</figcaption></figure>
+<p><strong>Aviso no app:</strong> “Compra única para este perfil (Pessoa de exemplo), sem assinatura e sem prazo. A compra também remove os anúncios do app.”</p>
+<p><strong>Aviso no app:</strong> “O relatório fica guardado neste celular, sem conta nem servidor. Se trocar de aparelho, a compra não vai junto: guarde o PDF.”</p>
+<p><strong>Aviso no app:</strong> “Com internet, o app baixa as tabelas do ano (salário mínimo, teto e índices) quando elas estão disponíveis. Sem internet, ou enquanto elas não chegam, usa as que vêm no app e avisa quando estiverem vencidas. Um PDF já gerado não muda.”</p>
+<p><strong>Aviso no app:</strong> “Vale para trabalhadores urbanos, pelas regras comuns do INSS. Não calcula aposentadoria especial (insalubridade ou periculosidade), de professor, da pessoa com deficiência, rural nem de servidor público. Também não calcula a aposentadoria proporcional da regra anterior à EC 20/1998 nem a carência menor do art. 142 da Lei 8.213/1991 (para quem se inscreveu no INSS até 24/07/1991 e cumpriu os requisitos até 2010): o app usa sempre 180 meses de carência.”</p>
+<p><strong>Aviso no app:</strong> “Você pode pedir o reembolso pela Google Play (no Android) ou pela App Store (no iPhone), segundo as regras dela. Compras feitas pela internet também podem ser desfeitas em até 7 dias (Código de Defesa do Consumidor, art. 49). Se preferir, fale com a gente: lilianemiyamotoo@gmail.com.”</p>
+<h3 id="restaurar-compras">Restaurar compras</h3>
+<p>Na aba “Mais”, na seção “Compras”, o app pergunta: “Comprou o relatório completo e ele não apareceu? Restaure as compras desta conta da loja.” Toque em “Restaurar compras”.</p>
+<p><strong>Aviso no app:</strong> “Não há compra pendente nesta conta da loja. O relatório é comprado por perfil e fica guardado neste aparelho: se você trocou de celular, use o PDF que gerou.” (mensagem quando não há nada para restaurar)</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="mais-de-uma-pessoa">Cuidar de mais de uma pessoa</h2>
+<p>Cada pessoa tem um perfil. O relatório completo também é comprado por perfil.</p>
+<h3 id="passos-perfis">Criar e trocar de perfil</h3>
+<ol>
+<li>Na aba “Mais”, na seção “Perfis”, toque em “Novo perfil”.</li>
+<li>Preencha “Nome do perfil”, o sexo e a “Data de nascimento”, e toque em “Criar e importar o CNIS”.</li>
+<li>Para trocar de perfil, toque no nome dele em “Perfis” ou, quando há mais de um perfil, no nome dele no alto das abas.</li>
+<li>Para mudar os dados, toque em “Editar”. Para apagar, toque em “Excluir perfil”.</li>
+</ol>
+<p><strong>Aviso no app:</strong> “Para outra pessoa, use um apelido (como "Mãe"), não o nome completo.”</p>
+<p><strong>Aviso no app:</strong> “Os períodos e salários deste perfil serão apagados deste aparelho.” (ao excluir um perfil)</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="avisos-de-marcos">Avisos perto da data estimada</h2>
+<p>Quando há uma data estimada, o app pode mostrar na aba “Resultado” o cartão “Quer ser avisado perto da data estimada?”. Toque em “Quero ser avisado” ou em “Agora não”.</p>
+<p><strong>Aviso no app:</strong> “Avisamos 1 ano, 6 meses e 1 mês antes da data estimada, no dia em que você cumprir cada regra e, na virada do ano, se algum requisito da sua regra mudar. Tudo calculado aqui no aparelho.”</p>
+<p><strong>Política de privacidade:</strong> “Quando há mais de um perfil, o título do aviso mostra o nome ou apelido do perfil, e ele pode aparecer na tela bloqueada: se isso incomodar, use apelidos ou oculte o conteúdo das notificações nas configurações do aparelho. Você pode desligar as notificações a qualquer momento nas configurações do aparelho.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="sem-internet-e-tabelas">Sem internet e tabelas do ano</h2>
+<p>O app usa tabelas do ano (salário mínimo, teto e índices) para os valores. Quando elas estão vencidas, ele avisa na aba “Simular” e no relatório. Na aba “Mais” pode aparecer o cartão “As tabelas do app estão desatualizadas”, com o botão “Atualizar o app”.</p>
+<p><strong>Aviso no app:</strong> “Com internet, o app baixa as tabelas do ano (salário mínimo, teto e índices) quando elas estão disponíveis para o app, o que pode levar alguns dias depois da publicação oficial. Abra o app com internet para receber as novas. Se não chegarem, atualize o app na loja.” (toque em “Saiba mais”)</p>
+<p><strong>Política de privacidade:</strong> “O cálculo é feito no aparelho.” “Se você estiver sem internet ou o arquivo não for válido, o app usa as tabelas que já vêm instaladas e avisa o ano delas.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="seus-dados-anuncios-e-compra">Seus dados, anúncios e compra</h2>
+<h3 id="onde-ficam-os-dados">Onde ficam os dados</h3>
+<p><strong>Política de privacidade:</strong> “Os dados que você informa ou importa (perfis, vínculos, salários, datas) ficam no seu aparelho (o backup do próprio celular, se ligado, pode guardar uma cópia na sua conta). Não temos servidor para guardá-los e nunca os recebemos.”</p>
+<p><strong>Política de privacidade:</strong> “Cópia de segurança do celular: se o backup do Android (conta Google) ou do iPhone (iCloud) estiver ligado, o sistema pode incluir os dados do app na cópia e restaurá-los ao reinstalar o app ou trocar de aparelho. Essa cópia é feita pelo Google ou pela Apple, conforme as suas configurações e as políticas deles; nós não temos acesso a ela.”</p>
+<p>O app não garante a restauração por esse backup. Para o relatório, o app orienta: “guarde o PDF”.</p>
+<h3 id="apagar-os-dados">Apagar os dados</h3>
+<p>Na aba “Mais”, na seção “Seus dados”, toque em “Apagar todos os dados”.</p>
+<p><strong>Aviso no app:</strong> “Todos os perfis, períodos e salários serão apagados deste aparelho. Isso também apaga a liberação do relatório completo que você comprou: guarde o PDF antes. Não dá para desfazer.”</p>
+<h3 id="internet-e-anuncios">Internet e anúncios</h3>
+<p><strong>Política de privacidade:</strong> “O app acessa a internet em quatro situações: anúncios (Google AdMob), tabelas oficiais (arquivo público no GitHub Pages), atualizações pelo ar (Expo) e compra do relatório (App Store ou Google Play). Nesses acessos, o servidor do serviço recebe o endereço IP do aparelho, como em qualquer acesso à internet. Na atualização pelo ar, o app também envia um identificador da instalação do app (um código gerado no próprio aparelho, sem ligação com o seu nome). Nenhum dado do seu CNIS ou dos seus perfis é enviado.”</p>
+<p><strong>Política de privacidade:</strong> “Os anúncios mantêm o app gratuito.” “Quem compra o relatório completo usa o app sem anúncios, neste aparelho.”</p>
+<p>Quando a lei da sua região exige, a aba “Mais” mostra a seção “Anúncios” com o botão “Privacidade dos anúncios”, para rever o que você autorizou. Leia a <a href="privacidade.html">política de privacidade</a> completa.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+
+<h3 id="posso-confiar-na-data">Posso confiar na data que o app mostra?</h3>
+<p>É uma estimativa, não uma certeza.</p>
+<p><strong>Aviso no app:</strong> “Não garante direito nem valor, e só o INSS concede a aposentadoria.”</p>
+<p><strong>Aviso no app:</strong> “Estimativa do app, que não é do INSS. Confira seus dados no Meu INSS.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="por-que-a-data-e-mais-tarde">Falta pouco para completar 30 ou 35 anos. Por que a data é mais tarde?</h3>
+<p>Quando isso acontece, o app mostra na aba “Resultado” que você completa os anos de contribuição e explica a diferença.</p>
+<p><strong>Aviso no app:</strong> “Desde a reforma de 2019, só o tempo não basta: as regras também pedem idade mínima ou pontos (idade + tempo). Por isso a data é mais tarde.”</p>
+<p>Para ver a data de cada regra, role até “Todas as regras”.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="app-ou-meu-inss">O AposentaJá substitui o Meu INSS ou um advogado?</h3>
+<p>Não. O app é um simulador.</p>
+<p><strong>Aviso no app:</strong> “Confira seus dados no Meu INSS antes de pedir. O pedido ao INSS pode ser feito por você mesmo, sem advogado. Se tiver dúvida ou um caso que o app não calcula (tempo especial, deficiência, magistério, trabalho rural, vínculos que não aparecem no CNIS), um advogado previdenciarista pode ajudar.”</p>
+<p><strong>Aviso no app:</strong> “Trabalho com insalubridade ou periculosidade (tempo especial), deficiência, magistério, trabalho rural ou vínculos que não aparecem no CNIS podem antecipar a aposentadoria. Nesses casos, um advogado previdenciarista pode ajudar.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="nao-consigo-baixar-o-cnis">Não consigo baixar o CNIS. E agora?</h3>
+<p>Siga os quatro passos de <a href="#passos-do-cnis">Importar o extrato do INSS</a>. A tela do Meu INSS pode mudar: se for diferente, siga as instruções do próprio Meu INSS.</p>
+<p>Se não conseguir, você pode digitar os períodos. No primeiro uso, toque em “Prefiro digitar os períodos”. Depois, na aba “Períodos”, toque em “Incluir um período”. Veja <a href="#digitar-ou-corrigir-periodos">Digitar ou corrigir períodos</a>.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="precisa-de-atencao">O que significam “Precisa de atenção” e “Conferir no INSS”?</h3>
+<p>“Precisa de atenção” aparece na tela “Confira o que foi lido”. “Conferir no INSS” aparece na aba “Períodos”, depois da importação. Cada cartão traz uma mensagem do app sobre um vínculo. Por exemplo:</p>
+<p><strong>Aviso no app:</strong> “Sem data de fim no extrato. Contamos até a última remuneração (12/2018). Se terminou depois, informe o período.”</p>
+<p><strong>Aviso no app:</strong> “Este vínculo tem uma pendência no cadastro do INSS. O app contou o período como está no extrato, mas o INSS pode pedir comprovação antes de aceitá-lo. Veja a legenda do seu extrato e confira no Meu INSS.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="usar-para-outra-pessoa">Posso usar o app para o meu pai ou a minha mãe?</h3>
+<p>Sim, com um perfil para cada pessoa. Veja <a href="#mais-de-uma-pessoa">Cuidar de mais de uma pessoa</a>.</p>
+<p><strong>Aviso no app:</strong> “Nunca peça nem digite a senha do gov.br de outra pessoa. A senha é pessoal. O app só lê o PDF do extrato.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="valor-bloqueado">Por que o valor aparece como “R$ •.•••”?</h3>
+<p>O valor estimado por mês fica no relatório completo, que é opcional e pago dentro do app.</p>
+<p><strong>Aviso no app:</strong> “Veja o valor estimado de cada regra no relatório completo.”</p>
+<p>Veja <a href="#relatorio-completo">Relatório completo</a>.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="comprei-e-nao-apareceu">Comprei o relatório e ele não apareceu. Troquei de celular. E agora?</h3>
+<p>Na aba “Mais”, seção “Compras”, toque em “Restaurar compras”, com a mesma conta da loja da compra. Veja <a href="#restaurar-compras">Restaurar compras</a>.</p>
+<p><strong>Aviso no app:</strong> “Não há compra pendente nesta conta da loja. O relatório é comprado por perfil e fica guardado neste aparelho: se você trocou de celular, use o PDF que gerou.”</p>
+<p>O backup do celular (conta Google ou iCloud), se estiver ligado, pode copiar os dados do app e restaurá-los no celular novo, mas o app não garante essa restauração.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="casos-que-o-app-nao-calcula">O app calcula servidor público, rural, professor, deficiência ou tempo especial?</h3>
+<p>Não.</p>
+<p><strong>Aviso no app:</strong> “Não calcula aposentadoria especial (insalubridade ou periculosidade), de professor, da pessoa com deficiência, rural nem de servidor público.”</p>
+<p>O texto completo está em <a href="#antes-de-tudo">Antes de tudo</a>. Na aba “Resultado”, toque em “Ver quais” para lê-lo no app.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="meus-dados-vao-para-algum-lugar">Meus dados vão para algum lugar?</h3>
+<p>O app não envia o seu CNIS nem os seus perfis. Ele usa a internet em quatro situações.</p>
+<p><strong>Política de privacidade:</strong> “O app lê o extrato do CNIS no aparelho e apaga a cópia do PDF que usou. O arquivo original continua na pasta onde você o baixou: apague-o quando não precisar mais.”</p>
+<p><strong>Política de privacidade:</strong> “O app acessa a internet em quatro situações: anúncios (Google AdMob), tabelas oficiais (arquivo público no GitHub Pages), atualizações pelo ar (Expo) e compra do relatório (App Store ou Google Play).”</p>
+<p>Veja <a href="#seus-dados-anuncios-e-compra">Seus dados, anúncios e compra</a> e a <a href="privacidade.html">política de privacidade</a>.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h3 id="nao-recebi-os-avisos">Não recebi os avisos. O que fazer?</h3>
+<p>Verifique se as notificações do AposentaJá estão permitidas nos ajustes do celular. Os avisos são os de <a href="#avisos-de-marcos">Avisos perto da data estimada</a>.</p>
+<p><strong>Aviso no app:</strong> “Avisamos 1 ano, 6 meses e 1 mês antes da data estimada, no dia em que você cumprir cada regra e, na virada do ano, se algum requisito da sua regra mudar. Tudo calculado aqui no aparelho.”</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+<h2 id="contato">Contato</h2>
+<p>Dúvidas, erros ou pedidos sobre os seus dados: escreva para <a href="mailto:lilianemiyamotoo@gmail.com?subject=AposentaJ%C3%A1">lilianemiyamotoo@gmail.com</a>. Não envie o seu CNIS nem documentos pessoais por e-mail.</p>
+<p class="voltar"><a href="#indice">Voltar ao índice</a></p>
+
+  </div>
+  <p class="topo" style="margin-top:40px"><a href="./">Página do AposentaJá</a><a href="privacidade.html">Política de privacidade</a></p>
+  <p class="sub">Para voltar ao app, toque em Fechar (X) no alto da tela.</p>
+  <p class="sub">Este app não tem ligação com o INSS nem com o governo. Estimativa do app, que não é do INSS. Confira seus dados no Meu INSS.</p>
+</main>
+</body>
+</html>
