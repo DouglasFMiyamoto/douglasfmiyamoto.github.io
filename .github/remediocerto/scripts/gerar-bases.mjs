@@ -7,6 +7,8 @@
  * preencher o cadastro lendo a caixa.
  * Grava <saída>/itens.json, <saída>/farmacias/<UF>.json, <saída>/cmed.json e, por último, <saída>/indice.json.
  * Sem mudança nas bases, não regrava nada (o robô do site não tem o que publicar).
+ * Endereços que a planilha traz pela metade são completados com ../enderecos-referencia.json.gz (ver
+ * src/enderecos.mjs); sem esse arquivo, nada é publicado.
  *
  * Falha temporária do gov.br/Anvisa (timeout, erro de rede, HTTP 5xx/429) não grava nada e sai com o
  * código 75: a Action avisa e só fica vermelha na 2ª execução seguida (ver .github/falha-temporaria.mjs).
@@ -23,6 +25,7 @@ import path from 'node:path';
 import { ehTemporaria, erroHttp, executar, FalhaTemporaria } from '../../falha-temporaria.mjs';
 import { dataDoArquivoCmed, lerListaCmed } from '../src/core/cmed.ts';
 import { lerListaEan, lerPlanilhaFarmacias } from '../src/core/farmacia-popular.ts';
+import { completarEnderecos, lerReferencia } from '../src/enderecos.mjs';
 
 const require = createRequire(import.meta.url);
 const XLSX = require('xlsx');
@@ -109,6 +112,9 @@ async function linhasDoPdf(dados) {
 const ler = (arquivo) => (locais && fs.existsSync(path.join(locais, arquivo)) ? new Uint8Array(fs.readFileSync(path.join(locais, arquivo))) : null);
 
 await executar(async () => {
+  // Antes de baixar qualquer coisa: sem a referência não se publica.
+  const referencia = lerReferencia(fs.readFileSync(new URL('../enderecos-referencia.json.gz', import.meta.url)));
+
   /* ---------- Itens ---------- */
 
   const listas = await listasMaisRecentes();
@@ -132,6 +138,11 @@ await executar(async () => {
   const total = Object.values(farmacias.porUf).reduce((s, l) => s + l.length, 0);
   if (total < 10_000) throw new Error(`Só ${total} farmácias lidas: o formato da planilha mudou?`);
   console.log(`Farmácias de ${farmacias.data}: ${total} em ${Object.keys(farmacias.porUf).length} UFs`);
+  const { porUf, contagem } = completarEnderecos(farmacias.porUf, referencia);
+  console.log(
+    `Endereços: ${contagem.completados} completados, ${contagem.mantidos} já completos ou iguais, ` +
+      `${contagem.ruaDiferente} com rua diferente, ${contagem.semReferencia} sem referência`,
+  );
 
   /* ---------- CMED (Anvisa) ---------- */
 
@@ -162,7 +173,7 @@ await executar(async () => {
   const textoItens = gravar('itens.json', { fontes, itens });
   const textoCmed = gravar('cmed.json', { data: dataCmed, produtos: produtosCmed });
   const ufs = {};
-  for (const [uf, lista] of Object.entries(farmacias.porUf).sort()) {
+  for (const [uf, lista] of Object.entries(porUf).sort()) {
     const texto = gravar(`farmacias/${uf}.json`, { data: farmacias.data, farmacias: lista });
     ufs[uf] = { quantidade: lista.length, versao: resumo(texto) };
   }
