@@ -37,140 +37,48 @@
   .resumo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   a { color: var(--accent); overflow-wrap: anywhere; }
   li { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .tabela { overflow-x: auto; }
 </style>
 </head>
 <body>
 <main>
+  <p><a href="./">Página do RemédioCerto</a></p>
   <h1>Política de Privacidade</h1>
-  <p class="sub">App RemédioCerto · Última atualização: 5 de novembro de 2026 (leitura da caixa e foto)</p>
-
-  <div class="resumo">
-    <strong>Em resumo:</strong> seus remédios, horários, doses tomadas, estoque e receitas ficam
-    <strong>somente no seu aparelho</strong>. Não temos servidor próprio, não pedimos cadastro e nunca recebemos esses
-    dados. A câmera lê o código de barras da caixa e, se você quiser, tira uma foto da caixa, que fica só no seu celular. A localização é usada
-    <strong>só com o app aberto e quando você pede</strong>, para descobrir a sua cidade. Os anúncios, exibidos pelo
-    Google AdMob, são <strong>sempre não personalizados</strong>.
-  </div>
-
-  <h2>1. Quem somos</h2>
-  <p>
-    O RemédioCerto é um aplicativo independente que lembra a hora de tomar os remédios e mostra os itens e as farmácias
-    participantes do programa Farmácia Popular do Brasil. Foi desenvolvido por Liliane de Sousa Alves Miyamoto, pessoa
-    física, responsável pelo tratamento de dados descrito nesta política.
-  </p>
-  <p>
-    O app <strong>não tem vínculo com o Ministério da Saúde, o SUS ou o governo</strong>. Ele usa dados públicos do
-    programa Farmácia Popular. O app não indica remédio, dose nem horário e não substitui o médico, o farmacêutico nem a
-    receita.
-  </p>
-
-  <h2>2. O que fica guardado no seu aparelho</h2>
-  <ul>
-    <li>os remédios cadastrados (nome, observação, horários, dias, quantidade por vez, estoque, validade da receita e a foto da caixa, se você tirou);</li>
-    <li>o histórico de doses (tomei, adiei) e as reposições de estoque;</li>
-    <li>a cidade escolhida para as farmácias e as preferências do app;</li>
-    <li>uma cópia das listas do Farmácia Popular e da lista de remédios da Anvisa baixadas, para o app funcionar sem internet.</li>
-  </ul>
-  <p>
-    Esses dados <strong>não são enviados para nós nem para terceiros</strong>, não entram no backup automático do Android
-    e são apagados quando você usa “Apagar todos os meus dados” no app ou desinstala o app. Se trocar de
-    celular, será preciso cadastrar de novo.
-  </p>
-
-  <h2>3. Permissões</h2>
-  <ul>
-    <li>
-      <strong>Notificações:</strong> os lembretes são agendados no próprio aparelho. Por padrão, a notificação não mostra
-      o nome do remédio (você pode ligar essa opção em <em>Mais</em>), para que ele não apareça na tela bloqueada.
-    </li>
-    <li>
-      <strong>Alarmes e lembretes (Android):</strong> para o aviso tocar no minuto certo. Se você pedir, o app abre o
-      Relógio do celular com o horário preenchido para criar um alarme; o alarme fica no Relógio, não no app.
-    </li>
-    <li>
-      <strong>Câmera:</strong> para ler o código de barras da caixa (a imagem é analisada no aparelho, não é gravada
-      nem enviada) e, se você quiser, para tirar a foto da caixa do remédio, que fica guardada só no app, neste
-      aparelho, e é apagada junto com o remédio.
-    </li>
-    <li>
-      <strong>Localização:</strong> só quando você toca em “Usar minha localização”, com o app aberto, para descobrir a
-      sua cidade. Para transformar a posição em nome de cidade, o app usa o serviço de mapas do sistema do aparelho
-      (Google no Android, Apple no iPhone), de acordo com a política dessas empresas. O app guarda só o nome da cidade.
-      Sem a permissão, basta escolher o estado e a cidade na lista.
-    </li>
-  </ul>
-
-  <h2>4. Com quem o app se conecta</h2>
-  <ul>
-    <li>
-      <strong>Listas do Farmácia Popular e catálogo da nossa loja:</strong> o app baixa do nosso site, hospedado no
-      GitHub Pages, as listas oficiais (itens do programa, farmácias do seu estado e a lista de preços de medicamentos da
-      CMED/Anvisa, usada só para reconhecer a caixa pelo código de barras) e um pequeno catálogo de produtos. O
-      GitHub recebe o endereço IP do aparelho e qual arquivo foi baixado, como em qualquer acesso a um site. Nenhum dado
-      dos seus remédios vai junto.
-    </li>
-    <li>
-      <strong>Produtos da nossa loja:</strong> em alguns espaços de anúncio, o app mostra produtos que vendemos no Mercado
-      Livre ou na Shopee. Ao tocar, o produto abre no site ou app da loja, e a partir daí vale a política dela.
-    </li>
-    <li>
-      <strong>Rotas:</strong> ao tocar em “Rota”, o app abre o aplicativo de mapas que você escolher (Google Maps, Waze ou
-      Apple Maps) com o endereço da farmácia. A partir daí vale a política desse aplicativo.
-    </li>
-    <li>
-      <strong>App Store e Google Play (compras):</strong> a compra para remover os anúncios é feita pela loja, de acordo
-      com a política dela. Não recebemos dados de cartão nem de pagamento.
-    </li>
-    <li>
-      <strong>Google AdMob (anúncios):</strong> os anúncios mantêm o app gratuito. Por ser um app de saúde, o app pede ao
-      Google <strong>apenas anúncios não personalizados</strong> e, no iPhone, não pede permissão de rastreamento. Mesmo
-      assim, o SDK do Google Mobile Ads pode coletar o endereço IP (que permite estimar a região aproximada do aparelho),
-      informações sobre os anúncios exibidos e as interações com eles, dados de desempenho do app e registros de falhas,
-      para exibir anúncios, medir seu desempenho e prevenir fraudes. Seus remédios, doses, receitas e a sua localização
-      <strong>não</strong> são repassados pelo app ao AdMob. Veja a
-      <a href="https://policies.google.com/privacy">política de privacidade do Google</a> e
-      <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de apps que usam seus
-      serviços</a>.
-    </li>
-  </ul>
-
-  <h2>5. Consentimento dos anúncios</h2>
-  <ul>
-    <li>
-      Quando a lei da sua região exige, o app mostra o formulário de consentimento do Google antes de exibir anúncios.
-      Quando disponível, você pode rever sua escolha em <em>Mais &gt; Privacidade dos anúncios</em>.
-    </li>
-    <li>Quem compra “Remover anúncios” usa o app sem anúncios.</li>
-  </ul>
-
-  <h2>6. Finalidades e bases legais</h2>
-  <p>
-    Nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018), as informações sobre os seus remédios são dados
-    pessoais sensíveis (dados de saúde). Elas são tratadas <strong>somente no seu aparelho</strong>, por você e para o
-    serviço que você pediu (lembretes e controle de estoque), e nunca chegam até nós. Os dados técnicos usados pelos
-    anúncios são tratados com base no legítimo interesse (art. 7º, IX), sem uso de dados de saúde e sem personalização.
-  </p>
-  <p>Não vendemos dados pessoais e não os compartilhamos com ninguém além dos serviços citados nos itens 3 e 4.</p>
-
-  <h2>7. Idade</h2>
-  <p>O app é destinado a adultos e não coleta intencionalmente dados de crianças e adolescentes.</p>
-
-  <h2>8. Seus direitos</h2>
-  <p>
-    Você tem os direitos previstos no art. 18 da LGPD, como confirmação, acesso, correção e eliminação de dados. Como os
-    dados do app ficam apenas no seu aparelho, você pode consultá-los, corrigi-los e apagá-los a qualquer momento no
-    próprio app. Pedidos relativos aos dados de anúncios devem ser feitos também ao Google, pelas ferramentas indicadas
-    na política dele. Para qualquer dúvida sobre esta política, fale conosco pelo contato abaixo.
-  </p>
-
-  <h2>9. Alterações</h2>
-  <p>
-    Esta política pode ser atualizada, por exemplo, se o app ganhar novos recursos. A data da última atualização fica no
-    topo desta página.
-  </p>
-
-  <h2>10. Contato</h2>
-  <p>Dúvidas, pedidos ou sugestões: <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
+  <p class="sub">App RemédioCerto · Última atualização: 29 de dezembro de 2026 (versão 1.1.0)</p>
+  <div class="resumo"><strong>Em resumo:</strong> seus remédios, horários, doses, estoque, receitas e fotos ficam no seu aparelho. Não temos servidor próprio nem cadastro e não recebemos esses dados. Os anúncios do Google são sempre não personalizados, mas o Google recebe dados técnicos do aparelho.</div>
+<h2>1. Quem somos</h2>
+<p>O RemédioCerto é um aplicativo independente que ajuda a lembrar dos remédios e mostra os itens e as farmácias do programa Farmácia Popular do Brasil. A responsável é Liliane de Sousa Alves Miyamoto, pessoa física. Contato: <a href="mailto:lilianemiyamotoo@gmail.com">lilianemiyamotoo@gmail.com</a>.</p>
+<p>Não há vínculo com o Ministério da Saúde, o SUS ou o governo. O app não indica remédio, dose nem horário e não substitui o médico, o farmacêutico nem a receita.</p>
+<h2>2. O que fica no seu aparelho</h2>
+<ul><li>Remédios cadastrados: nome, observação, horários, dias, quantidade, estoque, validade da receita e foto da caixa.</li><li>Histórico de doses e reposições.</li><li>Cidade escolhida e ajustes do app.</li><li>Cópia das listas do Farmácia Popular e da CMED/Anvisa, para funcionar sem internet.</li></ul>
+<p>Informações sobre remédios são dados de saúde, que a lei trata como sensíveis. Elas servem só para as funções que você usa (lembrete, estoque, histórico) e não são enviadas para nós. O app não as envia a ninguém por conta própria. Elas não entram na cópia de segurança em nuvem. Alguns celulares Android podem copiar esses dados na transferência direta (Android 12 ou mais novo) para um aparelho novo, sem passar por nós. Nesse caso, a cópia fica no aparelho novo; apague no antigo se for passá-lo adiante.</p>
+<p>Se você cadastrar remédios de outra pessoa, faça isso só se cuida dela ou se ela concordar.</p>
+<p><strong>Por quanto tempo:</strong> até você apagar ou desinstalar o app.</p>
+<p><strong>Como apagar:</strong> apague um remédio na tela dele, ou use <em>Mais &gt; Apagar todos os meus dados</em>, que remove remédios, histórico, fotos, lembretes, cidade e ajustes. Alarmes criados no Relógio ficam no Relógio. A compra para remover anúncios continua valendo.</p>
+<h2>3. Permissões</h2>
+<ul><li><strong>Notificações:</strong> os lembretes são agendados no aparelho. Por padrão, não mostram o nome do remédio.</li><li><strong>Alarmes (Android):</strong> se você pedir, o app abre o Relógio com o horário e os dias; o nome do remédio só vai junto se você ligou "Mostrar o nome no aviso" (senão, o alarme se chama "Hora do seu remédio"). O alarme passa a ser do Relógio, pode aparecer na tela bloqueada e segue as regras e cópias desse app.</li><li><strong>Câmera:</strong> lê o código de barras (a imagem não é gravada) e, se você quiser, tira a foto da caixa, guardada só no app e apagada junto com o remédio.</li><li><strong>Localização:</strong> só quando você pede, com o app aberto, para achar a cidade. O serviço de localização do sistema (Google ou Apple) converte a posição em nome de cidade. O app guarda só a cidade. Você pode escolher a cidade na lista, sem permissão.</li></ul>
+<p>Você pode retirar as permissões nos ajustes do celular.</p>
+<h2>4. Com quem o app se conecta</h2>
+<div class="tabela" tabindex="0" role="region" aria-label="Com quem o app se conecta"><table><thead><tr><th scope="col">Quem</th><th scope="col">Para quê</th><th scope="col">O que recebe</th></tr></thead><tbody><tr><td>GitHub Pages (nosso site)</td><td>Baixar as listas e o catálogo da nossa loja</td><td>Endereço IP e arquivo pedido (o da lista de farmácias indica o estado)</td></tr><tr><td>Google AdMob</td><td>Exibir anúncios, medir e prevenir fraudes</td><td>IP (região aproximada), identificadores do aparelho (como o de publicidade), interações com anúncios e com o app, dados de desempenho e falhas</td></tr><tr><td>Google ou Apple (sistema)</td><td>Achar o nome da cidade</td><td>A posição, quando você pede</td></tr><tr><td>App Store ou Google Play</td><td>Comprar e restaurar "Remover anúncios"</td><td>Dados da compra; não recebemos cartão</td></tr><tr><td>Mercado Livre ou Shopee</td><td>Abrir um produto da nossa loja, se você tocar</td><td>O que a loja coletar no site ou app dela</td></tr><tr><td>Google Maps, Waze ou Apple Maps</td><td>Abrir a rota, se você tocar</td><td>O endereço da farmácia</td></tr></tbody></table></div>
+<p>Não vendemos dados. Seus remédios e sua localização não são enviados pelo app aos anúncios. Quem compra "Remover anúncios" não vê anúncios.</p>
+<p>Mais sobre o Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> e <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+<h2>5. Anúncios e suas escolhas</h2>
+<p>Pedimos apenas anúncios não personalizados. No iPhone não pedimos permissão de rastreamento. Quando a lei da sua região exigir, aparece o formulário do Google, que você pode rever em <em>Mais &gt; Privacidade dos anúncios</em>. Você também pode redefinir ou apagar o identificador de publicidade nos ajustes do celular.</p>
+<h2>6. Dados fora do Brasil</h2>
+<p>Google, GitHub e Apple podem tratar os dados técnicos acima em servidores de outros países, conforme as políticas e os contratos deles.</p>
+<h2>7. Bases legais (LGPD)</h2>
+<ul><li>Funções do app com os dados que você digita: o tratamento acontece no seu aparelho, a seu pedido, sem que os recebamos.</li><li>Dados técnicos de anúncios, download das listas e prevenção a fraudes: legítimo interesse (art. 7º, IX), sem dados de saúde.</li><li>Compra: execução do contrato (art. 7º, V).</li><li>Quando houver formulário de consentimento de anúncios: a sua escolha.</li></ul>
+<p>Por quanto tempo os terceiros guardam os dados técnicos depende das políticas deles.</p>
+<h2>8. Idade</h2>
+<p>O app é destinado a adultos. Não coletamos dados de crianças e adolescentes. Anotações que um adulto faça sobre uma criança sob seus cuidados ficam no aparelho dele.</p>
+<h2>9. Seus direitos</h2>
+<p>Você pode pedir confirmação, acesso, correção, eliminação, informação sobre compartilhamento e os demais direitos do art. 18 da LGPD pelo e-mail acima. Os dados do app você mesmo consulta, corrige e apaga nele; não temos cópia. Para dados de anúncios, use também as ferramentas do Google. Você pode reclamar à ANPD.</p>
+<h2>10. Alterações</h2>
+<p>Avisaremos aqui, com nova data. Mudanças que passem a enviar dados seus serão informadas no app antes.</p>
+<h2>11. Compartilhar o histórico ou a lista</h2>
+<p>Se você pedir, o app monta um texto com o histórico ou com a lista de remédios e abre o compartilhamento do celular. Você escolhe o destinatário. O app não envia nada sozinho e nós não recebemos o texto.</p>
 </main>
 </body>
 </html>
