@@ -1,20 +1,5 @@
 {
   "versao": 1,
-  "resultados": [
-    {
-      "modalidade": "megasena",
-      "concurso": 3100,
-      "data": "2027-01-01",
-      "dezenas": [
-        5,
-        15,
-        35,
-        49,
-        54,
-        59
-      ],
-      "publicadoEm": "2027-01-01T14:13:01.016Z"
-    }
-  ],
-  "atualizadoEm": "2027-01-01T14:13:01.016Z"
+  "resultados": [],
+  "atualizadoEm": "2027-01-02T11:49:25.862Z"
 }
